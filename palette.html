@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palette — Candy Mollier</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/etoile.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .palette { padding: 3rem clamp(1rem, 5vw, 4rem) 4rem; max-width: 72rem; }
+    .palette h2 { font-size: 3rem; margin: 2.5rem 0 .5rem; color: var(--bleu-nuit); }
+    .palette > p { max-width: 46rem; }
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .carte { border: 1.5px solid var(--bleu-nuit); border-radius: .8rem; overflow: hidden; background: var(--papier); }
+    .carte .apercu { height: 8rem; display: flex; align-items: flex-end; padding: .8rem 1rem; font-family: var(--titre); font-size: 2.6rem; line-height: 1; }
+    .carte .infos { padding: .7rem 1rem .9rem; font-size: .8rem; }
+    .carte .infos strong { display: block; font-size: .9rem; }
+    .carte code { font-family: var(--corps); background: var(--bleu-ciel); padding: 0 .3rem; border-radius: .2rem; }
+    .typo { display: grid; gap: .5rem; margin-top: 1rem; }
+    .typo .grand { font-family: var(--titre); font-size: 3.5rem; line-height: 1.1; }
+  </style>
+</head>
+<body>
+  <main class="palette">
+    <h2>Palette du site</h2>
+    <p>Chaque page a sa couleur et son thème. Les valeurs sont définies une seule fois, au début de <code>assets/css/style.css</code> : modifier une couleur là-bas la change partout.</p>
+
+    <h2>Pages</h2>
+    <div class="grille" id="pages"></div>
+
+    <h2>Frise : catégories</h2>
+    <p>Cinq teintes vérifiées pour rester distinctes, y compris pour les personnes daltoniennes. Chaque élément de la frise affiche aussi son nom : la couleur n'est jamais la seule information.</p>
+    <div class="grille" id="categories"></div>
+
+    <h2>Typographie</h2>
+    <div class="typo">
+      <div class="grand">Titres — MonAlphabet 0123456789 &amp; % # ★</div>
+      <div>Texte courant — JetBrains Mono, pour les paragraphes, les légendes et les boutons.</div>
+    </div>
+  </main>
+
+  <script src="assets/js/commun.js"></script>
+  <script>
+    initCommun();
+    const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const THEMES = {
+      accueil:   ["Accueil", "Bleu nuit & ciel", "Le bandeau bleu nuit et le fond bleu ciel, comme l'encre bleue des carnets.", "--bleu-nuit", "--bleu-ciel"],
+      sites:     ["Sites", "Jardin", "Vert feuillage : le web comme un jardin qui pousse (clin d'œil aux jardins de pluie).", "--sites", "--sites-texte"],
+      papiers:   ["Papiers", "Archives", "Papier kraft et encre brune : essais, rapports, notes de lecture.", "--papiers", "--papiers-texte"],
+      photos:    ["Photos", "Chambre noire", "Presque noir, texte couleur tirage argentique.", "--photos", "--photos-texte"],
+      design:    ["Design", "Atelier", "Orange vif d'atelier graphique, texte noir d'imprimerie.", "--design", "--design-texte"],
+      "live-art":["Live art", "Rideau rouge", "Le velours du rideau de scène et la lumière chaude des projecteurs.", "--live-art", "--live-art-texte"],
+      meca:      ["Méca", "Atelier méca", "Gris acier et jaune de signalétique industrielle.", "--meca", "--meca-texte"]
+    };
+    document.getElementById("pages").innerHTML = Object.values(THEMES).map(([nom, theme, desc, fond, texte]) => `
+      <div class="carte">
+        <div class="apercu" style="background:var(${fond});color:var(${texte})">${nom}</div>
+        <div class="infos"><strong>${theme}</strong>${desc}<br>
+          fond <code>${v(fond)}</code> · texte <code>${v(texte)}</code></div>
+      </div>`).join("");
+    document.getElementById("categories").innerHTML = [["formation","Formation"],["experience","Expériences"],["stage","Stage"],["projets","Projets"],["associatif","Associatif"]].map(([c, nom]) => `
+      <div class="carte">
+        <div class="apercu" style="background:var(--cat-${c});color:var(--encre)">${nom}</div>
+        <div class="infos"><code>${v("--cat-" + c)}</code></div>
+      </div>`).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+/* =========================================================
+   Portfolio Candy Mollier — feuille de style commune
+   Palette : voir palette.html (les valeurs sont définies ici)
+   ========================================================= */
+
+@font-face {
+  font-family: "MonAlphabet";
+  src: url("../fonts/MonAlphabet.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Accueil */
+  --bleu-nuit: #0f1b3d;
+  --bleu-ciel: #e4ecf8;
+  --bleu-encre: #1f3f8f;
+  --blanc: #ffffff;
+  --encre: #14192b;
+  --encre-douce: #4a5270;
+  --papier: #fffdf8;
+
+  /* Pages */
+  --sites: #2e7d4f;
+  --sites-texte: #ffffff;
+  --papiers: #e9dcc3;
+  --papiers-texte: #3b2a14;
+  --photos: #1d1d22;
+  --photos-texte: #f3e9d2;
+  --design: #f26b3a;
+  --design-texte: #1b0f08;
+  --live-art: #8e1630;
+  --live-art-texte: #fbe7c6;
+  --meca: #4f6475;
+  --meca-texte: #f2c230;
+
+  /* Frise : catégories (palette validée daltonisme) */
+  --cat-formation: #257de0;
+  --cat-experience: #f47230;
+  --cat-stage: #00b894;
+  --cat-projets: #f2a600;
+  --cat-associatif: #ee7fac;
+
+  /* Mode jeu */
+  --teinte-jeu: rgba(214, 40, 40, 0.1);
+
+  --titre: "MonAlphabet", "JetBrains Mono", cursive;
+  --corps: "JetBrains Mono", ui-monospace, monospace;
+
+  --entete-grand: 16.5rem;
+  --entete-petit: 4rem;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--page-fond, var(--bleu-ciel)); }
+
+body {
+  margin: 0;
+  font-family: var(--corps);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--page-texte, var(--encre));
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, .titre { font-family: var(--titre); font-weight: normal; line-height: 1.05; }
+
+a { color: inherit; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible { outline: 2px dashed currentColor; outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+main { position: relative; z-index: 1; flex: 1; }
+
+/* ---------- Bandeau ---------- */
+
+.entete {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--entete-grand);
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+  transition: height .35s ease;
+}
+
+.entete-barre {
+  position: absolute; inset: 0 0 auto 0; height: var(--entete-petit);
+  display: flex; align-items: center; gap: .5rem; padding: 0 1rem;
+}
+
+.btn-icone {
+  display: inline-grid; place-items: center;
+  width: 2.5rem; height: 2.5rem;
+  background: none; border: 1.5px solid transparent; border-radius: .6rem;
+  color: inherit; padding: 0;
+}
+.btn-icone:hover, .btn-icone[aria-expanded="true"], .btn-icone[aria-pressed="true"] { border-color: currentColor; }
+.btn-icone svg { width: 1.5rem; height: 1.5rem; }
+
+.btn-menu { visibility: hidden; opacity: 0; transition: opacity .25s; }
+.entete.compact .btn-menu, .entete.toujours-compact .btn-menu { visibility: visible; opacity: 1; }
+
+.btn-langue {
+  margin-left: auto;
+  background: none; border: 1.5px solid currentColor; border-radius: 2rem;
+  padding: .25rem .8rem; letter-spacing: .05em; font-size: .85rem;
+}
+.btn-langue span[aria-current="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.entete-nom {
+  position: absolute; left: 50%; top: calc(var(--entete-petit) - .5rem);
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: clamp(1rem, 4vw, 3rem);
+  transition: top .35s ease;
+}
+.entete-nom h1 {
+  margin: 0; font-size: clamp(3rem, 7.5vw, 5.4rem); line-height: .95;
+  display: flex; flex-direction: column; transition: font-size .35s ease;
+}
+.entete-nom h1 a { text-decoration: none; display: flex; flex-direction: inherit; gap: inherit; }
+.entete-nom h1 span { display: block; }
+
+.contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.contacts a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); }
+.contacts a:hover { border-color: var(--blanc); }
+.contacts svg { width: 1.2rem; height: 1.2rem; }
+
+.entete.compact, .entete.toujours-compact { height: var(--entete-petit); }
+.entete.compact .entete-nom, .entete.toujours-compact .entete-nom { top: .75rem; }
+.entete.compact .entete-nom h1, .entete.toujours-compact .entete-nom h1 { font-size: 2rem; flex-direction: row; gap: .5ch; }
+.entete.compact .contacts, .entete.toujours-compact .contacts { display: none; }
+
+.menu {
+  position: absolute; top: calc(var(--entete-petit) - .3rem); left: 1rem;
+  list-style: none; margin: 0; padding: .5rem 0;
+  background: var(--bleu-nuit); border: 1.5px solid rgba(255,255,255,.4); border-radius: .6rem;
+  min-width: 13rem;
+}
+.menu[hidden] { display: none; }
+.menu a { display: block; padding: .45rem 1.1rem; text-decoration: none; font-family: var(--titre); font-size: 1.4rem; }
+.menu a:hover, .menu a:focus-visible { background: rgba(255,255,255,.12); }
+
+.decalage-entete { height: var(--entete-grand); }
+.entete.toujours-compact + .decalage-entete { height: var(--entete-petit); }
+
+@media (max-width: 640px) {
+  :root { --entete-grand: 14rem; }
+  .entete-nom { left: 1rem; transform: none; }
+  .entete.compact .entete-nom, .entete.toujours-compact .entete-nom { left: 6.5rem; }
+  .entete.compact .entete-nom h1, .entete.toujours-compact .entete-nom h1 { font-size: 1.5rem; }
+}
+
+/* ---------- Sections de l'accueil ---------- */
+
+.section { padding: 3.5rem clamp(1rem, 5vw, 4rem); }
+.section > h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 1.5rem; color: var(--bleu-nuit); }
+
+/* ---------- Frise ---------- */
+
+.legende { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.legende button {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--papier); border: 1.5px solid var(--bleu-nuit); border-radius: 2rem;
+  padding: .3rem .9rem; font-size: .85rem; color: var(--encre);
+}
+.legende button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.legende .pastille { width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); }
+
+.frise-cadre { position: relative; }
+.frise-defile {
+  overflow-x: auto; overflow-y: visible;
+  padding: 0 0 1rem; cursor: grab;
+  scrollbar-color: var(--bleu-nuit) transparent;
+}
+.frise-defile.saisie { cursor: grabbing; user-select: none; }
+.frise { position: relative; padding: 2.4rem 0 9rem; min-height: 12rem; }
+
+.frise-annee {
+  position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed rgba(15,27,61,.25);
+  font-family: var(--titre); font-size: 1.5rem; color: var(--bleu-nuit); padding-left: .4rem; line-height: 1;
+}
+
+.frise-voie { position: relative; border-top: 1px solid rgba(15,27,61,.12); }
+.frise-voie-nom {
+  position: sticky; left: 0; z-index: 2; display: inline-block;
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--encre-douce); background: var(--bleu-ciel); padding: .1rem .5rem .1rem 0; margin: .2rem 0;
+}
+
+.item {
+  position: absolute; height: 2.1rem;
+  display: flex; align-items: center; gap: .5rem;
+  padding: 0 .7rem 0 .5rem;
+  background: var(--papier); color: var(--encre);
+  border: 1.5px solid var(--bleu-nuit); border-left: .45rem solid var(--c); border-radius: .5rem;
+  text-align: left; font-size: .82rem; white-space: nowrap; overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.item:hover { transform: translateY(-2px); }
+.item .item-titre { overflow: hidden; text-overflow: ellipsis; }
+
+.item.ouvert {
+  height: auto; min-height: 2.1rem; min-width: 20rem; z-index: 10;
+  white-space: normal; flex-direction: column; align-items: flex-start;
+  padding: .7rem 1rem .9rem .9rem; transform: scale(1.04); transform-origin: left top;
+  box-shadow: 4px 4px 0 var(--bleu-nuit);
+}
+.item .item-detail { display: none; font-size: .8rem; color: var(--encre-douce); }
+.item.ouvert .item-detail { display: block; }
+.item.ouvert .item-titre { font-weight: 700; font-size: .9rem; }
+.item-dates { font-family: var(--titre); font-size: 1.1rem; color: var(--bleu-nuit); }
+
+.frise-fleches { display: flex; gap: .5rem; justify-content: flex-end; }
+.frise-fleches button {
+  background: var(--papier); border: 1.5px solid var(--bleu-nuit); border-radius: 50%;
+  width: 2.4rem; height: 2.4rem; color: var(--bleu-nuit); font-size: 1.1rem;
+}
+
+/* ---------- Liens vers les pages ---------- */
+
+.pages-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.pages-liste a {
+  display: inline-flex; align-items: center; gap: 1rem;
+  text-decoration: none; padding: .2rem 0;
+  transition: color .3s ease;
+}
+.pages-liste .etoile { width: 2.6rem; height: 2.6rem; flex: none; transition: transform .4s ease; }
+.pages-liste a:hover .etoile, .pages-liste a:focus-visible .etoile { transform: rotate(-24deg) scale(1.1); }
+.pages-liste .nom-page { font-family: var(--titre); font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; }
+.pages-liste .desc-page { font-size: .8rem; opacity: .75; display: block; margin-top: .35rem; }
+
+.inondation {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--flood, transparent);
+  clip-path: circle(0 at var(--fx, 50%) var(--fy, 50%));
+  transition: clip-path .7s cubic-bezier(.6,.05,.3,1);
+}
+.inondation.active { clip-path: circle(150vmax at var(--fx, 50%) var(--fy, 50%)); }
+body.inonde .section > h2,
+body.inonde .frise-annee,
+body.inonde .pied { color: var(--flood-texte); }
+body.inonde .frise-voie-nom { background: transparent; color: var(--flood-texte); }
+body.inonde .pages-liste a { color: var(--flood-texte); }
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+  position: relative; z-index: 1;
+  padding: 2rem clamp(1rem, 5vw, 4rem) 2.5rem;
+  display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap;
+  font-size: .85rem;
+}
+.pied button { background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+.mentions {
+  max-width: 36rem; border: 1.5px solid var(--bleu-nuit); border-radius: .8rem;
+  background: var(--papier); color: var(--encre); padding: 0;
+}
+.mentions-corps { padding: 1.5rem 1.8rem; }
+.mentions::backdrop { background: rgba(15,27,61,.55); }
+.mentions h2 { margin: 0 0 1rem; font-size: 2.2rem; }
+.mentions h3 { font-family: var(--corps); font-weight: 700; font-size: .9rem; margin: 1rem 0 .2rem; }
+.mentions p { margin: 0; font-size: .85rem; }
+.fermer { float: right; background: none; border: none; font-size: 1.6rem; line-height: 1; padding: .2rem .4rem; }
+
+/* ---------- Carnet à dessin ---------- */
+
+.carnet-coin {
+  position: fixed; right: -4.5rem; bottom: -6.5rem; z-index: 40;
+  width: 10rem; height: 14rem; padding: 0; border: none; background: none;
+  transform: rotate(-28deg); transition: transform .35s ease;
+}
+.carnet-coin:hover, .carnet-coin:focus-visible { transform: rotate(-22deg) translate(-1.8rem, -2.2rem); }
+.carnet-couv {
+  position: absolute; inset: 0; border-radius: .7rem;
+  background: #1e2a4a; box-shadow: -3px -3px 0 rgba(0,0,0,.25);
+}
+.carnet-couv::before { /* tranche des pages */
+  content: ""; position: absolute; inset: .35rem -.35rem .35rem auto; width: .5rem;
+  background: repeating-linear-gradient(180deg, #f5efdf 0 2px, #ddd3bd 2px 3px); border-radius: 0 .3rem .3rem 0; z-index: -1;
+}
+.carnet-couv::after { /* élastique */
+  content: ""; position: absolute; top: 0; bottom: 0; right: 2.2rem; width: .45rem; background: #0a0f1f;
+}
+.carnet-etiquette {
+  position: absolute; left: 1.4rem; top: 1.6rem; color: var(--bleu-ciel);
+  font-family: var(--titre); font-size: 1.6rem; transform: rotate(4deg);
+}
+
+.carnet-dialog {
+  width: min(96vw, 1180px); max-width: none; max-height: 96vh;
+  border: none; background: transparent; padding: 0; overflow: visible;
+}
+.carnet-dialog::backdrop { background: rgba(10,15,31,.78); }
+.carnet-dialog .fermer { position: absolute; right: 0; top: -2.6rem; color: var(--blanc); font-size: 2rem; }
+
+.livre {
+  --w: min(94vw, 1100px, calc(82vh * 1.288));
+  width: var(--w); aspect-ratio: 1520 / 1180;
+  margin: 0 auto; position: relative; perspective: 2400px;
+}
+.livre-moitie, .feuille {
+  position: absolute; top: 0; width: 50%; height: 100%;
+}
+.livre-moitie.g, .feuille.retour { left: 0; }
+.livre-moitie.d, .feuille.aller { left: 50%; }
+.feuille { transform-style: preserve-3d; z-index: 5; }
+.feuille.aller { transform-origin: left center; }
+.feuille.retour { transform-origin: right center; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; }
+.face.dos { transform: rotateY(180deg); }
+
+.page {
+  width: 100%; height: 100%;
+  background-color: #f5efdf; background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.page.vide { background: transparent; }
+.page.gauche { border-radius: .9rem 0 0 .9rem; box-shadow: inset -14px 0 18px -14px rgba(0,0,0,.35); }
+.page.droite { border-radius: 0 .9rem .9rem 0; box-shadow: inset 14px 0 18px -14px rgba(0,0,0,.35); }
+.page.moitie-g { background-size: 200% 100%; background-position: left center; }
+.page.moitie-d { background-size: 200% 100%; background-position: right center; }
+.page.couverture {
+  background: #1e2a4a; display: grid; place-items: center; color: var(--bleu-ciel);
+  font-family: var(--titre); font-size: clamp(2rem, 5vw, 3.5rem); text-align: center; padding: 1rem;
+  position: relative;
+}
+.page.couverture::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14%; width: 3%; background: #0a0f1f; }
+.page.couverture.droite { border-radius: 0 .9rem .9rem 0; }
+.page.couverture.gauche { border-radius: .9rem 0 0 .9rem; }
+.page.couverture.gauche::after { right: auto; left: 14%; }
+
+.livre-nav { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1rem; color: var(--blanc); }
+.livre-nav button {
+  background: none; border: 1.5px solid var(--blanc); color: var(--blanc);
+  border-radius: 2rem; padding: .35rem 1.1rem;
+}
+.livre-nav button:disabled { opacity: .3; cursor: default; }
+.livre-compteur { font-family: var(--titre); font-size: 1.4rem; min-width: 6ch; text-align: center; }
+
+/* ---------- Mode jeu ---------- */
+
+.teinte-jeu { position: fixed; inset: 0; z-index: 45; background: var(--teinte-jeu); pointer-events: none; opacity: 0; transition: opacity .4s; }
+body.jeu-actif .teinte-jeu { opacity: 1; }
+
+.jeu {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 46;
+  width: 300px; height: min(560px, calc(100vh - var(--entete-petit) - 2rem));
+  background: var(--papier); border: 1.5px solid var(--bleu-nuit); border-radius: .8rem;
+  box-shadow: 5px 5px 0 var(--bleu-nuit);
+  display: flex; flex-direction: column; overflow: hidden;
+  transform: translateX(calc(-100% - 2rem)); transition: transform .4s ease;
+}
+body.jeu-actif .jeu { transform: none; }
+.jeu-tete { display: flex; align-items: center; justify-content: space-between; padding: .3rem .4rem .3rem .8rem; border-bottom: 1.5px solid var(--bleu-nuit); color: var(--bleu-nuit); }
+.jeu-tete .titre { font-size: 1.5rem; }
+.jeu canvas { flex: 1; width: 100%; min-height: 0; display: block; touch-action: none; }
+.jeu-aide { font-size: .72rem; padding: .3rem .8rem; color: var(--encre-douce); border-top: 1px solid rgba(15,27,61,.15); }
+
+/* ---------- Pages thématiques ---------- */
+
+.page-type main { display: flex; align-items: center; padding: 4rem clamp(1rem, 6vw, 5rem); }
+.page-type main h2 { font-size: clamp(4.5rem, 16vw, 12rem); margin: 0; }
+
+body.theme-sites   { --page-fond: var(--sites);    --page-texte: var(--sites-texte); }
+body.theme-papiers { --page-fond: var(--papiers);  --page-texte: var(--papiers-texte); }
+body.theme-photos  { --page-fond: var(--photos);   --page-texte: var(--photos-texte); }
+body.theme-design  { --page-fond: var(--design);   --page-texte: var(--design-texte); }
+body.theme-live-art{ --page-fond: var(--live-art); --page-texte: var(--live-art-texte); }
+body.theme-meca    { --page-fond: var(--meca);     --page-texte: var(--meca-texte); }
+html:has(body[class*="theme-"]) { background: var(--page-fond); }
+body[class*="theme-"] { background: var(--page-fond); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Étoile dessinée à la main, colorée avec la couleur du texte */
+.etoile {
+  display: inline-block;
+  background: currentColor;
+  -webkit-mask: url("../img/etoile.svg") center / contain no-repeat;
+  mask: url("../img/etoile.svg") center / contain no-repeat;
+}
