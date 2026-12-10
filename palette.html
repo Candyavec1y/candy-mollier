@@ -6,17 +6,18 @@
   <title>Palette — Candy Mollier</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/img/etoile.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/charte.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <style>
     .palette { padding: 3rem clamp(1rem, 5vw, 4rem) 4rem; max-width: 72rem; }
-    .palette h2 { font-size: 3rem; margin: 2.5rem 0 .5rem; color: var(--bleu-nuit); }
+    .palette h2 { font-size: 3rem; margin: 2.5rem 0 .5rem; color: var(--petrole); }
     .palette > p { max-width: 46rem; }
     .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1rem; }
-    .carte { border: 1.5px solid var(--bleu-nuit); border-radius: .8rem; overflow: hidden; background: var(--papier); }
+    .carte { border: 1.5px solid var(--petrole); border-radius: .8rem; overflow: hidden; background: var(--papier); }
     .carte .apercu { height: 8rem; display: flex; align-items: flex-end; padding: .8rem 1rem; font-family: var(--titre); font-size: 2.6rem; line-height: 1; }
     .carte .infos { padding: .7rem 1rem .9rem; font-size: .8rem; }
     .carte .infos strong { display: block; font-size: .9rem; }
-    .carte code { font-family: var(--corps); background: var(--bleu-ciel); padding: 0 .3rem; border-radius: .2rem; }
+    .carte code { font-family: var(--corps); background: var(--blanc-chaud); padding: 0 .3rem; border-radius: .2rem; }
     .typo { display: grid; gap: .5rem; margin-top: 1rem; }
     .typo .grand { font-family: var(--titre); font-size: 3.5rem; line-height: 1.1; }
   </style>
@@ -24,13 +25,13 @@
 <body>
   <main class="palette">
     <h2>Palette du site</h2>
-    <p>Chaque page a sa couleur et son thème. Les valeurs sont définies une seule fois, au début de <code>assets/css/style.css</code> : modifier une couleur là-bas la change partout.</p>
+    <p>Chaque page a sa couleur et son thème. Les valeurs sont toutes répertoriées dans <code>assets/css/charte.css</code> : modifier une couleur là-bas la change partout.</p>
 
     <h2>Pages</h2>
     <div class="grille" id="pages"></div>
 
     <h2>Frise : catégories</h2>
-    <p>Cinq teintes vérifiées pour rester distinctes, y compris pour les personnes daltoniennes. Chaque élément de la frise affiche aussi son nom : la couleur n'est jamais la seule information.</p>
+    <p>Cinq teintes vérifiées pour rester distinctes, y compris pour les personnes daltoniennes. Le nom de la catégorie est toujours écrit à côté : la couleur n'est jamais la seule information.</p>
     <div class="grille" id="categories"></div>
 
     <h2>Typographie</h2>
@@ -45,7 +46,7 @@
     initCommun();
     const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     const THEMES = {
-      accueil:   ["Accueil", "Bleu nuit & ciel", "Le bandeau bleu nuit et le fond bleu ciel, comme l'encre bleue des carnets.", "--bleu-nuit", "--bleu-ciel"],
+      accueil:   ["Accueil", "Pétrole & papier", "Le bandeau bleu pétrole tramé de points dessinés et le fond blanc chaud.", "--petrole", "--blanc-chaud"],
       sites:     ["Sites", "Jardin", "Vert feuillage : le web comme un jardin qui pousse (clin d'œil aux jardins de pluie).", "--sites", "--sites-texte"],
       papiers:   ["Papiers", "Archives", "Papier kraft et encre brune : essais, rapports, notes de lecture.", "--papiers", "--papiers-texte"],
       photos:    ["Photos", "Chambre noire", "Presque noir, texte couleur tirage argentique.", "--photos", "--photos-texte"],

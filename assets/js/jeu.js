@@ -23,7 +23,7 @@ function initJeu() {
 
   const canvas = panneau.querySelector("canvas");
   const ctx = canvas.getContext("2d");
-  const ENCRE = "#0f1b3d", ROUGE = "#d62828", PAPIER = "#fffdf8";
+  const ENCRE = "#0e4a56", ROUGE = "#d62828", PAPIER = "#fffdf8";
 
   // Étoile dessinée (même dessin que les liens), colorée en rouge
   const etoile = new Image();

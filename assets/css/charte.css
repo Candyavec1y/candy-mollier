@@ -1,0 +1,125 @@
+/* =========================================================
+   CHARTE GRAPHIQUE — Candy Mollier
+   Tous les styles de base du site sont répertoriés ici :
+   polices, couleurs, thèmes des pages, tailles de texte,
+   textures et mesures communes.
+   Modifier une valeur ici la change sur tout le site.
+   (La mise en page des éléments est dans style.css.)
+   ========================================================= */
+
+
+/* ---------- 1. Polices ---------- */
+
+/* Titres : police manuscrite dessinée à la main
+   (complétée avec les chiffres, & % # et l'étoile ★) */
+@font-face {
+  font-family: "MonAlphabet";
+  src: url("../fonts/MonAlphabet.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* Texte courant : paragraphes, légendes, boutons, étiquettes */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+:root {
+  --titre: "MonAlphabet", "JetBrains Mono", cursive;
+  --corps: "JetBrains Mono", ui-monospace, monospace;
+
+
+  /* ---------- 2. Tailles de texte ---------- */
+
+  --taille-corps: 15px;                          /* texte courant */
+  --taille-nom: clamp(3rem, 7.5vw, 5.4rem);      /* « Candy Mollier » dans le bandeau */
+  --taille-nom-compact: 2rem;                    /* le nom quand le bandeau rétrécit */
+  --taille-section: clamp(2.2rem, 5vw, 3.2rem);  /* titres de section (Parcours, Travaux) */
+  --taille-nom-page: clamp(2.2rem, 4.5vw, 3.2rem); /* noms des pages sur l'accueil */
+  --taille-titre-page: clamp(4.5rem, 16vw, 12rem); /* grand titre des pages thématiques */
+  --taille-annee: 1.5rem;                        /* années de la frise */
+  --taille-bouton: .85rem;                       /* boutons et légende */
+  --taille-etiquette: .72rem;                    /* étiquettes en capitales (catégories) */
+
+
+  /* ---------- 3. Couleurs de l'accueil et du texte ---------- */
+
+  --petrole: #072940;       /* bandeau, titres, bordures */
+  --blanc-chaud: #fffbf4;   /* fond de l'accueil */
+  --papier: #fffdf8;        /* fond des cartes et des boutons */
+  --encre: #14192b;         /* texte courant */
+  --encre-douce: #072940;   /* textes secondaires, étiquettes */
+  --bleu-encre: #7f172c;    /* accent */
+  --blanc: #ffffff;         /* texte du bandeau */
+
+
+  /* ---------- 4. Couleurs des pages (fond / texte) ---------- */
+
+  --sites: #2e7d4f;         /* Jardin : vert feuillage */
+  --sites-texte: #f3ff9c;
+  --papiers: #e9dcc3;       /* Archives : papier kraft et encre brune */
+  --papiers-texte: #443017;
+  --photos: #1d1d22;        /* Chambre noire : presque noir, texte tirage argentique */
+  --photos-texte: #f95a75;
+  --design: #f26b3a;        /* Atelier : orange vif, noir d'imprimerie */
+  --design-texte: #472511;
+  --live-art: #8e1630;      /* Rideau rouge : velours et lumière des projecteurs */
+  --live-art-texte: #fbe7c6;
+  --meca: #4f6475;          /* Atelier méca : gris acier, jaune de signalétique */
+  --meca-texte: #f2c230;
+
+
+  /* ---------- 5. Frise : catégories ---------- */
+  /* Palette vérifiée pour rester lisible par les personnes daltoniennes */
+
+  --cat-formation: #257de0;
+  --cat-experience: #f47230;
+  --cat-stage: #00b894;
+  --cat-projets: #f2a600;
+  --cat-associatif: #ee7fac;
+
+
+  /* ---------- 6. Mode jeu ---------- */
+
+  --teinte-jeu: rgba(214, 40, 40, 0.1);   /* voile rouge sur la page */
+
+
+  /* ---------- 7. Textures (dessinées, appliquées comme masques) ---------- */
+
+  --texture-bandeau: url("../img/texture-bandeau.webp");  /* hachures dessinées, sources/texture-bandeau.svg */
+  --texture-bandeau-opacite: .13;
+  --texture-grain: url("../img/grain.webp");              /* grain du fond, sources/texture-grain.svg */
+  --grain-opacite-accueil: .07;
+  --grain-opacite-pages: .1;
+
+
+  /* ---------- 8. Mesures communes ---------- */
+
+  --entete-grand: 16.5rem;   /* hauteur du bandeau en haut de l'accueil */
+  --entete-petit: 4rem;      /* hauteur du bandeau rétréci */
+  --bordure: 1.5px;          /* épaisseur des traits */
+  --rayon-carte: .5rem;      /* coins des éléments de la frise */
+  --rayon-bouton: 2rem;      /* boutons arrondis */
+}
+
+
+/* ---------- 9. Thèmes des pages ---------- */
+/* Chaque page porte une classe theme-… sur <body> */
+
+body.theme-sites   { --page-fond: var(--sites);    --page-texte: var(--sites-texte); }
+body.theme-papiers { --page-fond: var(--papiers);  --page-texte: var(--papiers-texte); }
+body.theme-photos  { --page-fond: var(--photos);   --page-texte: var(--photos-texte); }
+body.theme-design  { --page-fond: var(--design);   --page-texte: var(--design-texte); }
+body.theme-live-art{ --page-fond: var(--live-art); --page-texte: var(--live-art-texte); }
+body.theme-meca    { --page-fond: var(--meca);     --page-texte: var(--meca-texte); }
