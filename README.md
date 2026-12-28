@@ -31,15 +31,15 @@ sources/                       dessins et police d'origine (SVG, TTF)
 - `assets/css/charte.css` : **la charte graphique** (polices, tailles, couleurs)
 - `assets/css/style.css` : la mise en page
 - `assets/js/commun.js` : textes FR/EN, contacts, liste des pages, bandeau, pied de page, lecture des fichiers `.txt`
-- `assets/js/frise.js`, `projets.js`, `jeu.js`, `accueil.js` : frise, fiches de projet, jeu, liens de l'accueil
+- `assets/js/frise.js`, `projets.js`, `accueil.js` : frise, fiches de projet, liens de l'accueil
 
 ## Avant de publier une modification du CSS ou du JavaScript
 
-Augmenter le numéro `?v=31` dans tous les `index.html` (et dans `charte.css` pour la police) : sinon les navigateurs des visiteurs peuvent garder d'anciens fichiers en cache et mélanger les versions.
+Augmenter le numéro `?v=32` dans tous les `index.html` (et dans `charte.css` pour la police) : sinon les navigateurs des visiteurs peuvent garder d'anciens fichiers en cache et mélanger les versions.
 
 ## Tester en local
 
-Les pages doivent être servies par un petit serveur (sinon la frise, les projets et le jeu ne s'affichent pas) :
+Les pages doivent être servies par un petit serveur (sinon la frise et les projets ne s'affichent pas) :
 
 ```sh
 python3 -m http.server 8000

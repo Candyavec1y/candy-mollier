@@ -6,9 +6,9 @@
   <title>Candy Mollier</title>
   <meta name="description" content="Portfolio de Candy Mollier, élève ingénieure à Centrale Lille : parcours, projets, dessins.">
   <link rel="icon" href="assets/img/fleur-onglet.png" type="image/png">
-  <link rel="preload" href="assets/fonts/MonAlphabet.ttf?v=31" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/charte.css?v=31">
-  <link rel="stylesheet" href="assets/css/style.css?v=31">
+  <link rel="preload" href="assets/fonts/MonAlphabet.ttf?v=32" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/charte.css?v=32">
+  <link rel="stylesheet" href="assets/css/style.css?v=32">
   <script>if (localStorage.getItem("nuit") === "1") document.documentElement.dataset.nuit = "";</script>
 </head>
 <body class="accueil">
@@ -47,11 +47,10 @@
     </section>
   </main>
 
-  <script src="assets/js/commun.js?v=31"></script>
-  <script src="assets/js/frise.js?v=31"></script>
-  <script src="assets/js/tapis.js?v=31"></script>
-  <script src="assets/js/accueil.js?v=31"></script>
-  <script src="assets/js/jeu.js?v=31"></script>
+  <script src="assets/js/commun.js?v=32"></script>
+  <script src="assets/js/frise.js?v=32"></script>
+  <script src="assets/js/tapis.js?v=32"></script>
+  <script src="assets/js/accueil.js?v=32"></script>
   <script>
     initCommun({ accueil: true });
     chargerTexte("tapis/tapis.txt")
@@ -59,7 +58,6 @@
     chargerTexte("frise/frise.txt")
       .then(texte => initFrise(document.getElementById("parcours"), lireParcours(texte)));
     initPagesListe(document.querySelector(".pages-liste"));
-    initJeu();
     appliquerLangue();
   </script>
 </body>

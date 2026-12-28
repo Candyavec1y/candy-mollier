@@ -19,7 +19,7 @@ body {
 }
 
 /* Textes en MonAlphabet : --encre, sauf ceux mis en --titres plus bas. Textes en JetBrains Mono : --encre-douce (body) */
-h1, h2, h3, .titre { font-family: var(--titre); font-weight: normal; line-height: 1.05; color: var(--encre); }
+h1, h2, h3 { font-family: var(--titre); font-weight: normal; line-height: 1.05; color: var(--encre); }
 
 a { color: inherit; }
 
@@ -279,25 +279,6 @@ main { position: relative; z-index: 1; flex: 1; }
 .mentions h3 { font-family: var(--corps); font-weight: 700; font-size: .9rem; margin: 1rem 0 .2rem; color: inherit; }
 .mentions p { margin: 0; font-size: .85rem; }
 .fermer { float: right; background: none; border: none; font-size: 1.6rem; line-height: 1; padding: .2rem .4rem; }
-
-/* ---------- Mode jeu ---------- */
-
-.teinte-jeu { position: fixed; inset: 0; z-index: 45; background: var(--teinte-jeu); pointer-events: none; opacity: 0; transition: opacity .4s; }
-body.jeu-actif .teinte-jeu { opacity: 1; }
-
-.jeu {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 46;
-  width: 300px; height: min(560px, calc(100vh - var(--entete-petit) - 2rem));
-  background: var(--papier); border: 1.5px solid var(--encre-douce); border-radius: .8rem;
-  box-shadow: 5px 5px 0 var(--encre-douce);
-  display: flex; flex-direction: column; overflow: hidden;
-  transform: translateX(calc(-100% - 2rem)); transition: transform .4s ease;
-}
-body.jeu-actif .jeu { transform: none; }
-.jeu-tete { display: flex; align-items: center; justify-content: space-between; padding: .3rem .4rem .3rem .8rem; border-bottom: 1.5px solid var(--encre-douce); color: var(--encre-douce); }
-.jeu-tete .titre { color: var(--titres); font-size: 1.5rem; }
-.jeu canvas { flex: 1; width: 100%; min-height: 0; display: block; touch-action: none; }
-.jeu-aide { font-size: .72rem; padding: .3rem .8rem; border-top: 1px solid color-mix(in srgb, var(--encre-douce) 15%, transparent); }
 
 /* ---------- Rubriques et pages de projet ---------- */
 

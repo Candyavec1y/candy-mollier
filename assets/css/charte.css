@@ -61,7 +61,7 @@
   --papier: #fffdf8;        /* fond des cartes et des boutons */
   --encre: #3c364d;         /* titres en MonAlphabet qui ne sont pas en --titres */
   --encre-douce: #4e4c53;   /* textes en JetBrains Mono, traits, bordures, icônes */
-  --tapis: #222f2a;         /* tapis de découpe de l'accueil */
+  --tapis: #1f5943;         /* tapis de découpe de l'accueil */
   --tapis-lignes: #a9c4b8;
   --creme: #fffbf4;         /* fond des logos la nuit */
   --bandeau-fond: var(--blanc-chaud);  /* bandeau : même fond clair que l'accueil */
@@ -77,18 +77,13 @@
   --cat-associatif: #3e0b5e;
 
 
-  /* ---------- 5. Mode jeu ---------- */
-
-  --teinte-jeu: rgba(214, 40, 40, 0.1);   /* voile rouge sur la page */
-
-
-  /* ---------- 6. Textures (dessinées, appliquées comme masques) ---------- */
+  /* ---------- 5. Textures (dessinées, appliquées comme masques) ---------- */
 
   --texture-grain: url("../img/grain.webp");              /* grain du fond, sources/texture-grain.svg */
   --grain-opacite: .07;
 
 
-  /* ---------- 7. Mesures communes ---------- */
+  /* ---------- 6. Mesures communes ---------- */
 
   --entete-grand: 100svh;    /* ouverture de l'accueil : le nom occupe tout l'écran */
   --espace-a-propos: 8rem;   /* espace entre le tapis et « À propos » */
@@ -99,7 +94,7 @@
 }
 
 
-/* ---------- 8. Mode nuit ---------- */
+/* ---------- 7. Mode nuit ---------- */
 /* Activé par la lune du bandeau (attribut data-nuit sur <html>) */
 
 :root[data-nuit] {
