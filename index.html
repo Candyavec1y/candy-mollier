@@ -6,9 +6,9 @@
   <title>Candy Mollier</title>
   <meta name="description" content="Portfolio de Candy Mollier, élève ingénieure à Centrale Lille : parcours, projets, dessins.">
   <link rel="icon" href="assets/img/fleur-onglet.png" type="image/png">
-  <link rel="preload" href="assets/fonts/MonAlphabet.ttf?v=32" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/charte.css?v=32">
-  <link rel="stylesheet" href="assets/css/style.css?v=32">
+  <link rel="preload" href="assets/fonts/MonAlphabet.ttf?v=34" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/charte.css?v=34">
+  <link rel="stylesheet" href="assets/css/style.css?v=34">
   <script>if (localStorage.getItem("nuit") === "1") document.documentElement.dataset.nuit = "";</script>
 </head>
 <body class="accueil">
@@ -44,13 +44,36 @@
 
     <section class="section" id="travaux" data-i18n-aria="pages.titre">
       <ul class="pages-liste"></ul>
+      <!-- Papier découpé autour des lettres (appliqué à .nom-page dans style.css) -->
+      <svg class="visually-hidden" aria-hidden="true">
+        <filter id="papier-decoupe" x="-50%" y="-80%" width="200%" height="260%" color-interpolation-filters="sRGB">
+          <!-- Contour : les lettres épaissies, coupe nette aux ciseaux -->
+          <feMorphology in="SourceAlpha" operator="dilate" radius="22 16"/>
+          <feMorphology operator="erode" radius="13 7"/>
+          <feGaussianBlur stdDeviation="3"/>
+          <feComponentTransfer result="large"><feFuncA type="linear" slope="7" intercept="-2.8"/></feComponentTransfer>
+          <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="1" seed="4" result="bord"/>
+          <feDisplacementMap in="large" in2="bord" scale="10" xChannelSelector="R" yChannelSelector="G" result="forme"/>
+          <!-- Tranche noire en bas à droite -->
+          <feOffset dx="2" dy="2" result="decale"/>
+          <feFlood class="papier-tranche"/>
+          <feComposite in2="decale" operator="in" result="tranche"/>
+          <!-- Matière : grain fin éclairé d'en haut à gauche, teinté avec la couleur du papier -->
+          <feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="9" result="fibres"/>
+          <feDiffuseLighting in="fibres" surfaceScale=".6" diffuseConstant="1.13" lighting-color="#fff" result="relief"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting>
+          <feFlood class="papier-teinte"/>
+          <feBlend in2="relief" mode="multiply"/>
+          <feComposite in2="forme" operator="in" result="papier"/>
+          <feMerge><feMergeNode in="tranche"/><feMergeNode in="papier"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </svg>
     </section>
   </main>
 
-  <script src="assets/js/commun.js?v=32"></script>
-  <script src="assets/js/frise.js?v=32"></script>
-  <script src="assets/js/tapis.js?v=32"></script>
-  <script src="assets/js/accueil.js?v=32"></script>
+  <script src="assets/js/commun.js?v=34"></script>
+  <script src="assets/js/frise.js?v=34"></script>
+  <script src="assets/js/tapis.js?v=34"></script>
+  <script src="assets/js/accueil.js?v=34"></script>
   <script>
     initCommun({ accueil: true });
     chargerTexte("tapis/tapis.txt")

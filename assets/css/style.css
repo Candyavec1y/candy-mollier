@@ -243,10 +243,15 @@ main { position: relative; z-index: 1; flex: 1; }
 
 .pages-liste {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.4rem 2rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.4rem 2rem;   /* une ligne sur toute la largeur */
 }
+@media (max-width: 800px) { .pages-liste { justify-content: center; } }   /* petits écrans : lignes centrées */
 .pages-liste a { display: inline-block; text-decoration: none; padding: .2rem 0; }
 .pages-liste .nom-page { color: var(--encre); font-family: var(--titre); font-size: var(--taille-nom-page); line-height: 1.1; }
+/* Noms découpés dans du papier : filtre dessiné dans index.html */
+.pages-liste .nom-page { display: inline-block; filter: url("#papier-decoupe"); }
+.papier-teinte { flood-color: var(--papier-decoupe); }
+.papier-tranche { flood-color: var(--papier-tranche); }
 
 /* ---------- Texture de grain (dessinée) ---------- */
 /* Le grain se dépose en bas de l'écran */

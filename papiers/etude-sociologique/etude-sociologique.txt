@@ -2,7 +2,7 @@
 # Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
 
 Nom : Étude sociologique
-Image : sticker.svg
+Image : sticker.webp
 Début : juin 2026
 Fin : juin 2027
 Contexte :

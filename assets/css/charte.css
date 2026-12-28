@@ -47,8 +47,8 @@
   --taille-nom-compact: 2rem;                    /* le nom quand le bandeau rétrécit */
   --taille-section: clamp(2.2rem, 5vw, 3.2rem);  /* titres de section (Parcours, Travaux) */
   --taille-nom-page: clamp(2.2rem, 4.5vw, 3.2rem); /* noms des pages sur l'accueil */
-  --taille-titre-page: clamp(3.2rem, 16vw, 12rem); /* grand titre des rubriques */
-  --taille-titre-projet: clamp(2.6rem, 8vw, 6rem);  /* titre de la page d'un projet */
+  --taille-titre-page: clamp(1.9rem, 10vw, 8rem); /* grand titre des rubriques */
+  --taille-titre-projet: clamp(1.8rem, 7.5vw, 6rem); /* titre de la page d'un projet */
   --taille-annee: 1.5rem;                        /* années de la frise */
   --taille-bouton: .85rem;                       /* boutons et légende */
   --taille-etiquette: .72rem;                    /* étiquettes en capitales (catégories) */
@@ -59,6 +59,8 @@
   --titres: #760726;        /* titres : rouge lie de vin */
   --blanc-chaud: #fffbf4;   /* fond de l'accueil */
   --papier: #fffdf8;        /* fond des cartes et des boutons */
+  --papier-decoupe: #e4e1dc; /* papier derrière les liens de l'accueil */
+  --papier-tranche: #14130f; /* tranche noire de ce papier */
   --encre: #3c364d;         /* titres en MonAlphabet qui ne sont pas en --titres */
   --encre-douce: #4e4c53;   /* textes en JetBrains Mono, traits, bordures, icônes */
   --tapis: #1f5943;         /* tapis de découpe de l'accueil */
@@ -102,6 +104,7 @@
   --titres: #ec8fa3;
   --blanc-chaud: #11151d;
   --papier: #1a202b;
+  --papier-decoupe: #3a4557;
   --encre: #ece6da;
   --encre-douce: #b4c3d0;
   --tapis: #1b3b30;

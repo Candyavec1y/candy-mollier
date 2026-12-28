@@ -12,7 +12,7 @@
 Nom : Étude sociologique
 Nom anglais : Sociology study
 Projet : papiers/etude-sociologique
-Image : sticker.svg
+Image : sticker.webp
 Gauche : 13
 Haut : 34
 Largeur : 18.5

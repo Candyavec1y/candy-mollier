@@ -35,7 +35,7 @@ sources/                       dessins et police d'origine (SVG, TTF)
 
 ## Avant de publier une modification du CSS ou du JavaScript
 
-Augmenter le numéro `?v=32` dans tous les `index.html` (et dans `charte.css` pour la police) : sinon les navigateurs des visiteurs peuvent garder d'anciens fichiers en cache et mélanger les versions.
+Augmenter le numéro `?v=34` dans tous les `index.html` (et dans `charte.css` pour la police) : sinon les navigateurs des visiteurs peuvent garder d'anciens fichiers en cache et mélanger les versions.
 
 ## Tester en local
 
