@@ -1,0 +1,20 @@
+# FICHE PROJET : MAMMEX
+# Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
+
+Nom : Mammex
+Image : sticker.svg
+Début : octobre 2026
+Fin : octobre 2026
+Contexte :
+Mon rôle : Conception de toutes les règles de décision et de l'interface
+Technologies :
+Texte : Prototype de système expert d'aide au diagnostic du cancer du sein.
+Lien du code :
+Lien du site :
+Captures :
+
+# Version anglaise
+Nom anglais : Mammex
+Contexte anglais :
+Mon rôle anglais : Designed all the decision rules and the interface
+Texte anglais : Prototype expert system for breast cancer diagnosis support.

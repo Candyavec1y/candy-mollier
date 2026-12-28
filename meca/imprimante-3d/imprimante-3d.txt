@@ -1,0 +1,20 @@
+# FICHE PROJET : IMPRIMANTE 3D DELTA
+# Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
+
+Nom : Imprimante 3D Delta
+Image : sticker.webp
+Début : mai 2026
+Fin : juin 2026
+Contexte :
+Mon rôle :
+Technologies :
+Texte : Construction d'une imprimante 3D de type Delta.
+Lien du code :
+Lien du site :
+Captures :
+
+# Version anglaise
+Nom anglais : Delta 3D printer
+Contexte anglais :
+Mon rôle anglais :
+Texte anglais : Built a Delta-type 3D printer.

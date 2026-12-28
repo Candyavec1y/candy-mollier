@@ -1,0 +1,78 @@
+# TAPIS DE DÉCOUPE DE L'ACCUEIL : MES PROJETS PRÉFÉRÉS
+# Le site lit ce fichier : modifie-le, enregistre, recharge la page.
+#
+# - Pour retirer un projet, supprime son bloc (ou mets # devant chaque ligne).
+# - Projet : dossier de la fiche ouverte au clic.
+# - Image : fichier du dossier du projet (SVG, PNG ou WebP, fond transparent conseillé).
+# - Gauche / Haut : position du centre de l'objet sur le tapis, en % (0 = bord gauche ou haut, 100 = bord droit ou bas).
+# - Largeur : en % de la largeur du tapis.   - Rotation : en degrés, négatif = vers la gauche.
+# - Sur téléphone, les objets se rangent tout seuls sur deux colonnes.
+# - Le dernier bloc est posé par-dessus les autres.
+
+Nom : Étude sociologique
+Nom anglais : Sociology study
+Projet : papiers/etude-sociologique
+Image : sticker.svg
+Gauche : 13
+Haut : 34
+Largeur : 18.5
+Rotation : -8
+
+Nom : Carnet à dessin
+Nom anglais : Sketchbook
+Projet : arts/carnet-a-dessin
+Image : sticker.webp
+Gauche : 87
+Haut : 33
+Largeur : 19
+Rotation : 7
+
+Nom : Jardins de pluie
+Nom anglais : Rain gardens
+Projet : sites-et-logiciels/jardins-de-pluie
+Image : sticker.svg
+Gauche : 32
+Haut : 35
+Largeur : 16.5
+Rotation : 5
+
+Nom : Imprimante 3D Delta
+Nom anglais : Delta 3D printer
+Projet : meca/imprimante-3d
+Image : sticker.webp
+Gauche : 69
+Haut : 40
+Largeur : 18.5
+Rotation : -6
+
+Nom : MediScan
+Projet : sites-et-logiciels/mediscan
+Image : sticker.svg
+Gauche : 87
+Haut : 74
+Largeur : 14
+Rotation : 16
+
+Nom : Paint
+Projet : sites-et-logiciels/paint
+Image : sticker.svg
+Gauche : 50.5
+Haut : 27
+Largeur : 20
+Rotation : 8
+
+Nom : Mammex
+Projet : sites-et-logiciels/mammex
+Image : sticker.svg
+Gauche : 20
+Haut : 73
+Largeur : 14.5
+Rotation : -10
+
+Nom : Or'Chestre
+Projet : sites-et-logiciels/orchestre
+Image : sticker.svg
+Gauche : 47
+Haut : 75
+Largeur : 31
+Rotation : -5

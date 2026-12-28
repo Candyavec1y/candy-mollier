@@ -1,0 +1,20 @@
+# FICHE PROJET : MEDISCAN
+# Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
+
+Nom : MediScan
+Image : sticker.svg
+Début : décembre 2026
+Fin : décembre 2026
+Contexte : Projet de groupe
+Mon rôle : Développement de l'interface web et de la reconnaissance de caractères (OCR)
+Technologies :
+Texte : Identification de médicaments sur photo et comparaison à l'ordonnance.
+Lien du code :
+Lien du site :
+Captures :
+
+# Version anglaise
+Nom anglais : MediScan
+Contexte anglais : Group project
+Mon rôle anglais : Developed the web interface and the optical character recognition (OCR)
+Texte anglais : Identifies medicines from a photo and checks them against the prescription.

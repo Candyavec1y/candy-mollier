@@ -1,0 +1,250 @@
+# FRISE DE L'ACCUEIL
+# Le site lit ce fichier : modifie-le, enregistre, recharge la page.
+#
+# - Chaque élément commence par "Nom" (un repère pour toi ; affiché seulement si Titre est vide).
+# - Rubrique : Formation, Expériences, Projets ou Associatif.
+# - Début / Fin : mois et année ("mars 2026" ou "03/2026"), "mi janvier 2026", ou "en cours" pour la fin.
+# - Place : "fond" (période longue qui remplit la barre) ou "par-dessus".
+# - Titre, Lieu et Texte s'affichent au survol. Les lignes "anglais" servent à la version EN.
+# - Projet (facultatif) : dossier de la fiche à ouvrir au clic, par exemple meca/imprimante-3d
+# - Les lignes qui commencent par # sont ignorées.
+
+
+# ---------- FORMATION ----------
+
+Nom : prépa
+Rubrique : Formation
+Début : septembre 2023
+Fin : juillet 2025
+Place : fond
+Titre : Lycée Masséna — Classes préparatoires PCSI / PC*
+Lieu : Nice
+Texte : Mathématiques, physique, chimie ; préparation aux concours des grandes écoles.
+Nom anglais : prépa (CPGE)
+Titre anglais : Lycée Masséna — Classes préparatoires (CPGE), PCSI / PC*
+Lieu anglais : Nice, France
+Texte anglais : Intensive undergraduate programme in maths, physics and chemistry for top engineering school entrance exams.
+
+Nom : Centrale Lille
+Rubrique : Formation
+Début : septembre 2025
+Fin : juin 2029
+Place : fond
+Titre : Centrale Lille — Diplôme d'ingénieur généraliste
+Lieu : Lille
+Texte : Diplôme d'ingénieur généraliste (grade de master). Formation pluridisciplinaire : informatique, mathématiques, sciences de l'ingénieur. Certificat MOOC Gestion de projet.
+Nom anglais : Centrale Lille
+Titre anglais : Centrale Lille — Master of Engineering
+Lieu anglais : Lille, France
+Texte anglais : Master of Engineering (Diplôme d'Ingénieur), general engineering. Multidisciplinary curriculum: computer science, mathematics, engineering, management. Certificate in Project Management (MOOC).
+
+Nom : Pékin
+Rubrique : Formation
+Début : mars 2027
+Fin : juillet 2027
+Place : par-dessus
+Titre : Université de Beihang — Semestre de mobilité internationale
+Lieu : Pékin
+Texte : Semestre de mobilité internationale.
+Nom anglais : Beijing
+Titre anglais : Beihang University — International exchange semester
+Lieu anglais : Beijing, China
+Texte anglais : International exchange semester.
+
+
+# ---------- EXPÉRIENCES ----------
+
+Nom : fille au pair
+Rubrique : Expériences
+Début : août 2021
+Fin : août 2021
+Place : par-dessus
+Titre : Fille au pair — Famille d'accueil
+Lieu : Berlin, Allemagne
+Texte : Immersion d'un mois en famille : garde d'enfants, pratique de l'allemand, interculturalité.
+Nom anglais : au pair
+Titre anglais : Au pair — Host family
+Lieu anglais : Berlin, Germany
+Texte anglais : One-month immersion: childcare, German language practice, cross-cultural adaptation.
+
+Nom : agente de caisse
+Rubrique : Expériences
+Début : juillet 2024
+Fin : juillet 2025
+Place : par-dessus
+Titre : Agente de caisse (intérim) — Piscines municipales
+Lieu : Nice
+Texte : Encaissements et accueil du public en parallèle des études.
+Nom anglais : cashier
+Titre anglais : Cashier (temporary work) — Municipal swimming pools
+Lieu anglais : Nice, France
+Texte anglais : Handled payments and customer service alongside full-time studies.
+
+Nom : stage Soditech
+Rubrique : Expériences
+Début : mi janvier 2026
+Fin : mi février 2026
+Place : par-dessus
+Titre : Stage ouvrier — Soditech (secteur spatial)
+Lieu : Cannes
+Texte : Un mois en production : travail à la chaîne, exigences qualité, milieu industriel.
+Nom anglais : Soditech internship
+Titre anglais : Production operator intern — Soditech (space industry)
+Lieu anglais : Cannes, France
+Texte anglais : One-month shop-floor internship: assembly line, quality standards, industrial operations.
+
+
+# ---------- PROJETS ----------
+
+Nom : jardins de pluie
+Rubrique : Projets
+Projet : sites-et-logiciels/jardins-de-pluie
+Début : septembre 2025
+Fin : février 2027
+Place : par-dessus
+Titre : Site web communautaire — Jardins de pluie de la MEL
+Lieu : En cours
+Texte : Plateforme pour faire connaître les jardins de pluie et mobiliser les habitants autour d'un enjeu environnemental local.
+Nom anglais : rain gardens
+Titre anglais : Community website — Rain gardens, Lille Metropolitan Area
+Lieu anglais : In progress
+Texte anglais : Platform to raise awareness of rain gardens and engage local residents around an urban environmental issue.
+
+Nom : Mammex
+Rubrique : Projets
+Projet : sites-et-logiciels/mammex
+Début : octobre 2026
+Fin : octobre 2026
+Place : par-dessus
+Titre : MAMMEX
+Lieu : 
+Texte : Système expert d'aide au diagnostic du cancer du sein (intelligence artificielle).
+Nom anglais : Mammex
+Titre anglais : MAMMEX
+Lieu anglais : 
+Texte anglais : Expert system for breast cancer diagnosis support (artificial intelligence).
+
+Nom : Or'Chestre
+Rubrique : Projets
+Projet : sites-et-logiciels/orchestre
+Début : septembre 2026
+Fin : octobre 2026
+Place : par-dessus
+Titre : OR'CHESTRE
+Lieu : 
+Texte : Outil d'aide à la décision pour les chirurgiens : optimisation de la planification des blocs opératoires.
+Nom anglais : Or'Chestre
+Titre anglais : OR'CHESTRE
+Lieu anglais : 
+Texte anglais : Decision-support tool for surgeons: operating room and surgical scheduling optimisation for hospitals.
+
+Nom : Paint
+Rubrique : Projets
+Projet : sites-et-logiciels/paint
+Début : mars 2026
+Fin : mars 2026
+Place : par-dessus
+Titre : PAINT
+Lieu : 
+Texte : Logiciel de dessin : programmation orientée objet (Java) et interface graphique.
+Nom anglais : Paint
+Titre anglais : PAINT
+Lieu anglais : 
+Texte anglais : Drawing software: object-oriented programming (Java) and graphical user interface.
+
+Nom : imprimante 3D
+Rubrique : Projets
+Projet : meca/imprimante-3d
+Début : mai 2026
+Fin : juin 2026
+Place : par-dessus
+Titre : Imprimante 3D Delta
+Lieu : 
+Texte : Construction d'une imprimante 3D de type Delta.
+Nom anglais : 3D printer
+Titre anglais : Delta 3D printer
+Lieu anglais : 
+Texte anglais : Built a Delta-type 3D printer.
+
+Nom : étude sociologique
+Rubrique : Projets
+Projet : papiers/etude-sociologique
+Début : juin 2026
+Fin : juin 2027
+Place : par-dessus
+Titre : Étude sociologique
+Lieu : En cours
+Texte : Les responsabilités associatives mènent-elles les femmes aux postes de direction ? Questionnaire et analyse de données en Python (pandas, matplotlib).
+Nom anglais : sociology study
+Titre anglais : Sociology study
+Lieu anglais : In progress
+Texte anglais : Do leadership roles in student societies lead women to executive positions? Survey and data analysis in Python (pandas, matplotlib).
+
+Nom : MediScan
+Rubrique : Projets
+Projet : sites-et-logiciels/mediscan
+Début : décembre 2026
+Fin : décembre 2026
+Place : par-dessus
+Titre : MediScan
+Lieu : Projet de groupe
+Texte : Identification de médicaments sur photo et comparaison à l'ordonnance. Développement de l'interface web et de la reconnaissance de caractères (OCR).
+Nom anglais : MediScan
+Titre anglais : MediScan
+Lieu anglais : Group project
+Texte anglais : Identifies medicines from a photo and checks them against the prescription. Developed the web interface and the optical character recognition (OCR).
+
+
+# ---------- ASSOCIATIF ----------
+
+Nom : présidente MAC
+Rubrique : Associatif
+Début : septembre 2025
+Fin : février 2027
+Place : par-dessus
+Titre : Présidente et cofondatrice — Maquillage à Centrale (MAC)
+Lieu : Centrale Lille
+Texte : Cofondation et présidence de l'association de maquillage.
+Nom anglais : MAC president
+Titre anglais : Co-founder & President — Maquillage à Centrale (MAC)
+Lieu anglais : Centrale Lille
+Texte anglais : Co-founded and chairs the make-up society.
+
+Nom : com' CLIC
+Rubrique : Associatif
+Début : février 2026
+Fin : février 2027
+Place : par-dessus
+Titre : Responsable communication — Centrale Lille Inclusion (CLIC)
+Lieu : Centrale Lille
+Texte : Communication de l'association Centrale Lille Inclusion.
+Nom anglais : CLIC comms
+Titre anglais : Communications Officer — Centrale Lille Inclusion (CLIC)
+Lieu anglais : Centrale Lille
+Texte anglais : In charge of communications for the Centrale Lille Inclusion society.
+
+Nom : logistique CLAP
+Rubrique : Associatif
+Début : février 2026
+Fin : février 2027
+Place : par-dessus
+Titre : Responsable logistique et informatique — CLAP
+Lieu : Centrale Lille
+Texte : Centrale Lille Audiovisuel Production, l'association de cinéma.
+Nom anglais : CLAP logistics
+Titre anglais : IT & Logistics Manager — CLAP
+Lieu anglais : Centrale Lille
+Texte anglais : Centrale Lille Audiovisuel Production, the film society.
+
+Nom : secrétaire BDA
+Rubrique : Associatif
+Début : avril 2026
+Fin : avril 2027
+Place : par-dessus
+Titre : Secrétaire — Bureau des Arts (BDA)
+Lieu : Centrale Lille
+Texte : Secrétariat du Bureau des Arts de Centrale Lille.
+Nom anglais : BDA secretary
+Titre anglais : Secretary — Arts Society (Bureau des Arts)
+Lieu anglais : Centrale Lille
+Texte anglais : Secretary of the Centrale Lille Arts Society.

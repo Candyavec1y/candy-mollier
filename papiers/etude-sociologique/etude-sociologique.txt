@@ -1,0 +1,20 @@
+# FICHE PROJET : ÉTUDE SOCIOLOGIQUE
+# Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
+
+Nom : Étude sociologique
+Image : sticker.svg
+Début : juin 2026
+Fin : juin 2027
+Contexte :
+Mon rôle :
+Technologies : Python, pandas, matplotlib
+Texte : Les responsabilités associatives mènent-elles les femmes aux postes de direction ? Questionnaire et analyse de données en Python.
+Lien du code :
+Lien du site :
+Captures :
+
+# Version anglaise
+Nom anglais : Sociology study
+Contexte anglais :
+Mon rôle anglais :
+Texte anglais : Do leadership roles in student societies lead women to executive positions? Survey and data analysis in Python.

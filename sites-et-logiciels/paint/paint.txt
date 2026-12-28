@@ -1,0 +1,25 @@
+# FICHE PROJET : PAINT
+# Le site lit ce fichier. Une ligne laissée vide n'est pas affichée.
+# - Texte : peut tenir sur plusieurs lignes ; une ligne vide crée un nouveau paragraphe.
+# - Image : le dessin du projet, affiché sur sa page et dans la liste.
+# - Captures : mets les images dans ce dossier, puis écris leurs noms ici, séparés par des virgules,
+#   avec une légende entre parenthèses si tu veux : accueil.png (La fenêtre principale), outils.png
+# - Les lignes qui commencent par # sont ignorées.
+
+Nom : Paint
+Image : sticker.svg
+Début : mars 2026
+Fin : mars 2026
+Contexte :
+Mon rôle :
+Technologies : Java
+Texte : Logiciel de dessin : programmation orientée objet (Java) et interface graphique.
+Lien du code :
+Lien du site :
+Captures :
+
+# Version anglaise
+Nom anglais : Paint
+Contexte anglais :
+Mon rôle anglais :
+Texte anglais : Drawing software: object-oriented programming (Java) and graphical user interface.

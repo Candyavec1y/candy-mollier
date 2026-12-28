@@ -1,0 +1,20 @@
+# FICHE PROJET : JARDINS DE PLUIE DE LA MEL
+# Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
+
+Nom : Jardins de pluie de la MEL
+Image : sticker.svg
+Début : septembre 2025
+Fin : février 2027
+Contexte :
+Mon rôle :
+Technologies :
+Texte : Site web communautaire pour faire connaître les jardins de pluie et mobiliser les habitants autour d'un enjeu environnemental local.
+Lien du code :
+Lien du site :
+Captures :
+
+# Version anglaise
+Nom anglais : Rain gardens, Lille Metropolitan Area
+Contexte anglais :
+Mon rôle anglais :
+Texte anglais : Community website to raise awareness of rain gardens and engage local residents around an urban environmental issue.

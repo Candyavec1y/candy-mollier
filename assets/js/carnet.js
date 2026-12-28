@@ -3,7 +3,7 @@
    Chaque photo est soit une page (760×1180), soit une double page (1520×1180).
    ========================================================= */
 
-const DOSSIER_CARNET = "assets/carnet/";
+const DOSSIER_CARNET = `${RACINE}arts/carnet-a-dessin/pages/`;
 
 // Ordre des doubles pages : [gauche, droite] pour deux pages simples, ou "nom" pour une double page.
 const DOUBLES_PAGES = [
@@ -46,7 +46,7 @@ function initCarnet() {
   const coin = document.createElement("button");
   coin.className = "carnet-coin";
   coin.setAttribute("data-i18n-aria", "carnet.ouvrir");
-  coin.innerHTML = `<span class="carnet-couv"><span class="carnet-etiquette">★</span></span>`;
+  coin.innerHTML = `<span class="carnet-couv"><span class="carnet-etiquette fleur"></span></span>`;
   document.body.append(coin);
 
   const dlg = document.createElement("dialog");
@@ -119,7 +119,17 @@ function initCarnet() {
     anim.onfinish = () => { feuille.remove(); index = cible; afficher(); anime = false; };
   }
 
-  coin.addEventListener("click", () => { index = 0; afficher(); dlg.showModal(); });
+  const ouvrir = () => { index = 0; afficher(); dlg.showModal(); };
+  coin.addEventListener("click", ouvrir);
+  const objet = document.querySelector(".projet-objet");   // seulement sur la page du carnet
+  if (objet) {
+    const btn = document.createElement("button");
+    btn.className = "btn-projet";
+    btn.setAttribute("data-i18n", "carnet.feuilleter");
+    btn.textContent = t("carnet.feuilleter");
+    btn.addEventListener("click", ouvrir);
+    objet.append(btn);
+  }
   btnPrec.addEventListener("click", () => tourner(-1));
   btnSuiv.addEventListener("click", () => tourner(1));
   dlg.querySelector(".fermer").addEventListener("click", () => dlg.close());

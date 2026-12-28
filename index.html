@@ -5,21 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Candy Mollier</title>
   <meta name="description" content="Portfolio de Candy Mollier, élève ingénieure à Centrale Lille : parcours, projets, dessins.">
-  <link rel="icon" href="assets/img/etoile.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/MonAlphabet.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/charte.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/fleur-onglet.png" type="image/png">
+  <link rel="preload" href="assets/fonts/MonAlphabet.ttf?v=20" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/charte.css?v=20">
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <script>if (localStorage.getItem("nuit") === "1") document.documentElement.dataset.nuit = "";</script>
 </head>
 <body class="accueil">
   <main>
+    <section class="section" id="favoris" data-i18n-aria="tapis.titre">
+      <div class="tapis">
+        <svg class="tapis-grille" aria-hidden="true"></svg>
+      </div>
+    </section>
+
     <section class="section" id="parcours" aria-labelledby="titre-parcours">
-      <h2 id="titre-parcours" data-i18n="frise.titre"></h2>
+      <div class="frise-tete">
+        <h2 id="titre-parcours" data-i18n="frise.titre"></h2>
+        <label class="frise-zoom">
+          <span class="rond petit" aria-hidden="true"></span>
+          <input type="range" min="1" max="6" step="0.1" value="1" data-i18n-aria="frise.zoom">
+          <span class="rond grand" aria-hidden="true"></span>
+        </label>
+      </div>
       <div class="frise-cadre">
+        <div class="legende" role="group" aria-labelledby="titre-parcours"></div>
         <div class="frise-defile">
           <div class="frise"></div>
         </div>
         <div class="frise-bas">
-          <div class="legende" role="group" aria-labelledby="titre-parcours"></div>
           <div class="frise-fleches">
             <button type="button" class="frise-g" data-i18n-aria="frise.gauche">←</button>
             <button type="button" class="frise-d" data-i18n-aria="frise.droite">→</button>
@@ -28,22 +42,23 @@
       </div>
     </section>
 
-    <section class="section" id="travaux" aria-labelledby="titre-travaux">
-      <h2 id="titre-travaux" data-i18n="pages.titre"></h2>
+    <section class="section" id="travaux" data-i18n-aria="pages.titre">
       <ul class="pages-liste"></ul>
     </section>
   </main>
 
-  <script src="assets/js/commun.js"></script>
-  <script src="assets/js/frise.js"></script>
-  <script src="assets/js/accueil.js"></script>
-  <script src="assets/js/carnet.js"></script>
-  <script src="assets/js/jeu.js"></script>
+  <script src="assets/js/commun.js?v=20"></script>
+  <script src="assets/js/frise.js?v=20"></script>
+  <script src="assets/js/tapis.js?v=20"></script>
+  <script src="assets/js/accueil.js?v=20"></script>
+  <script src="assets/js/jeu.js?v=20"></script>
   <script>
     initCommun({ accueil: true });
-    initFrise(document.getElementById("parcours"));
+    chargerTexte("tapis/tapis.txt")
+      .then(texte => initTapis(document.querySelector(".tapis"), texte));
+    chargerTexte("frise/frise.txt")
+      .then(texte => initFrise(document.getElementById("parcours"), lireParcours(texte)));
     initPagesListe(document.querySelector(".pages-liste"));
-    initCarnet();
     initJeu();
     appliquerLangue();
   </script>

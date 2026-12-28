@@ -10,13 +10,14 @@ const CONTACTS = {
   instagram: "" // à compléter : l'icône s'affiche dès qu'un lien est renseigné
 };
 
+// Racine du site, pour que les liens marchent depuis n'importe quel dossier
+const RACINE = new URL("../../", document.currentScript.src).href;
+
 const PAGES = [
-  { id: "sites",    fichier: "sites.html",    fr: "Sites",    en: "Websites",  descFr: "Sites web et outils numériques",                   descEn: "Websites and digital tools" },
-  { id: "papiers",  fichier: "papiers.html",  fr: "Papiers",  en: "Papers",    descFr: "Essais sociologiques et rapports",                 descEn: "Sociological essays and reports" },
-  { id: "photos",   fichier: "photos.html",   fr: "Photos",   en: "Photos",    descFr: "Photographie",                                     descEn: "Photography" },
-  { id: "design",   fichier: "design.html",   fr: "Design",   en: "Design",    descFr: "Design graphique",                                 descEn: "Graphic design" },
-  { id: "live-art", fichier: "live-art.html", fr: "Live art", en: "Live art",  descFr: "Contributions au théâtre et au spectacle vivant",  descEn: "Contributions to theatre and live performance" },
-  { id: "meca",     fichier: "meca.html",     fr: "Méca",     en: "Mechanics", descFr: "Projets de mécanique et de biomécanique",          descEn: "Mechanical and biomechanical engineering projects" }
+  { id: "sites",   dossier: "sites-et-logiciels/", fr: "Sites et logiciels", en: "Websites & software" },
+  { id: "papiers", dossier: "papiers/",   fr: "Papiers",   en: "Papers" },
+  { id: "meca",    dossier: "meca/",      fr: "Méca",      en: "Mechanics" },
+  { id: "arts",    dossier: "arts/",      fr: "Arts",      en: "Arts" }
 ];
 
 const TEXTES = {
@@ -24,21 +25,29 @@ const TEXTES = {
     "aria.menu": "Ouvrir le menu des pages",
     "aria.jeu": "Mode jeu",
     "aria.langue": "Switch to English",
+    "aria.nuit": "Mode nuit",
     "aria.accueil": "Retour à l'accueil",
     "aria.mail": "M'écrire un e-mail",
     "aria.linkedin": "Mon profil LinkedIn",
     "aria.github": "Mon profil GitHub",
     "aria.instagram": "Mon Instagram",
-    "frise.titre": "Parcours",
+    "tapis.titre": "Mes projets préférés",
+    "frise.titre": "À propos",
     "frise.tout": "Tout afficher",
-    "frise.details": "Vue détaillée",
+    "frise.zoom": "Taille de la frise",
     "frise.gauche": "Faire défiler vers le passé",
     "frise.droite": "Faire défiler vers le futur",
     "cat.formation": "Formation",
     "cat.experience": "Expériences",
-    "cat.stage": "Stage",
     "cat.projets": "Projets",
     "cat.associatif": "Associatif",
+    "frise.projet": "Voir le projet →",
+    "projet.contexte": "Contexte",
+    "projet.role": "Mon rôle",
+    "projet.technologies": "Technologies",
+    "projet.site": "Voir le site",
+    "projet.code": "Voir le code",
+    "carnet.feuilleter": "Feuilleter le carnet",
     "pages.titre": "Travaux",
     "pied.mentions": "Mentions légales",
     "mentions.titre": "Mentions légales",
@@ -49,7 +58,7 @@ const TEXTES = {
     "mentions.propriete.t": "Propriété intellectuelle",
     "mentions.propriete": "Les dessins, textes, photographies et la police manuscrite de ce site sont la propriété de Candy Mollier. Toute reproduction sans autorisation est interdite.",
     "mentions.donnees.t": "Données personnelles",
-    "mentions.donnees": "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Seul votre choix de langue est enregistré dans votre navigateur. L'hébergeur peut conserver des données techniques de connexion (adresse IP) pour la sécurité du service.",
+    "mentions.donnees": "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Seuls votre choix de langue, le mode nuit et votre record au jeu sont enregistrés dans votre navigateur. L'hébergeur peut conserver des données techniques de connexion (adresse IP) pour la sécurité du service.",
     "fermer": "Fermer",
     "carnet.ouvrir": "Ouvrir le carnet à dessin",
     "carnet.titre": "Carnet à dessin",
@@ -68,21 +77,29 @@ const TEXTES = {
     "aria.menu": "Open the pages menu",
     "aria.jeu": "Game mode",
     "aria.langue": "Passer en français",
+    "aria.nuit": "Night mode",
     "aria.accueil": "Back to the home page",
     "aria.mail": "Send me an email",
     "aria.linkedin": "My LinkedIn profile",
     "aria.github": "My GitHub profile",
     "aria.instagram": "My Instagram",
-    "frise.titre": "Background",
+    "tapis.titre": "My favourite projects",
+    "frise.titre": "About",
     "frise.tout": "Show all",
-    "frise.details": "Detailed view",
+    "frise.zoom": "Timeline size",
     "frise.gauche": "Scroll back in time",
     "frise.droite": "Scroll forward in time",
     "cat.formation": "Education",
     "cat.experience": "Work experience",
-    "cat.stage": "Internship",
     "cat.projets": "Projects",
     "cat.associatif": "Student societies",
+    "frise.projet": "View the project →",
+    "projet.contexte": "Context",
+    "projet.role": "My role",
+    "projet.technologies": "Technologies",
+    "projet.site": "Visit the site",
+    "projet.code": "View the code",
+    "carnet.feuilleter": "Leaf through the sketchbook",
     "pages.titre": "Work",
     "pied.mentions": "Legal notice",
     "mentions.titre": "Legal notice",
@@ -93,7 +110,7 @@ const TEXTES = {
     "mentions.propriete.t": "Intellectual property",
     "mentions.propriete": "The drawings, texts, photographs and handwritten typeface on this website belong to Candy Mollier. Any reproduction without permission is prohibited.",
     "mentions.donnees.t": "Personal data",
-    "mentions.donnees": "This website sets no cookies and uses no analytics. Only your language choice is stored in your browser. The host may keep technical connection data (IP address) for security purposes.",
+    "mentions.donnees": "This website sets no cookies and uses no analytics. Only your language choice, night mode setting and game high score are stored in your browser. The host may keep technical connection data (IP address) for security purposes.",
     "fermer": "Close",
     "carnet.ouvrir": "Open the sketchbook",
     "carnet.titre": "Sketchbook",
@@ -126,9 +143,6 @@ function appliquerLangue() {
   document.querySelectorAll("[data-page-nom]").forEach(el => {
     const p = PAGES.find(p => p.id === el.dataset.pageNom); el.textContent = p[l];
   });
-  document.querySelectorAll("[data-page-desc]").forEach(el => {
-    const p = PAGES.find(p => p.id === el.dataset.pageDesc); el.textContent = l === "en" ? p.descEn : p.descFr;
-  });
   document.querySelectorAll(".btn-langue span").forEach(s => s.setAttribute("aria-current", s.dataset.l === l ? "true" : "false"));
   const titrePage = document.body.dataset.titre;
   if (titrePage) {
@@ -143,10 +157,79 @@ function basculerLangue() {
   appliquerLangue();
 }
 
+/* ---------- Fichiers .txt (frise et projets) ---------- */
+
+async function chargerTexte(chemin) {
+  const r = await fetch(chemin, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`${chemin} : ${r.status}`);
+  return r.text();
+}
+
+const CHAMPS = ["nom", "rubrique", "début", "fin", "place", "titre", "lieu", "texte", "contexte", "mon rôle", "technologies", "lien du code", "lien du site", "captures", "projet", "image", "gauche", "haut", "largeur", "rotation"];
+
+// « Clé : valeur », une fiche par « Nom ». Une valeur peut continuer sur les lignes suivantes ; # = commentaire.
+function lireFiches(texte) {
+  const fiches = [];
+  let fiche = null, cle = null;
+  texte.normalize("NFC").split(/\r?\n/).forEach(ligne => {
+    if (ligne.trim().startsWith("#")) { cle = null; return; }
+    const m = ligne.match(/^\s*([^:]+?)\s*:\s*(.*)$/);
+    const k = m && m[1].toLowerCase();
+    if (m && CHAMPS.includes(k.replace(/ anglais$/, ""))) {
+      if (k === "nom") fiches.push(fiche = {});
+      if (!fiche) return;
+      cle = k; fiche[cle] = m[2];
+    } else if (cle) fiche[cle] += "\n" + ligne.trim();
+  });
+  fiches.forEach(f => Object.keys(f).forEach(k => { f[k] = f[k].trim(); }));
+  return fiches;
+}
+
+// Valeur dans la langue demandée, en français si la traduction manque
+function champ(fiche, cle, l) { return (l === "en" && fiche[cle + " anglais"]) || fiche[cle] || ""; }
+
+function simplifier(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+
+function echapper(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+// « mars 2026 », « 03/2026 », « mi janvier 2026 », « en cours » → "2026-03", "2026-01-15"… ; null si illisible
+const MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
+function lireDate(texte) {
+  const s = simplifier(texte || "");
+  const ecrire = (a, m, j) => `${a}-${String(m).padStart(2, "0")}${j ? "-15" : ""}`;
+  if (s === "en cours") { const d = new Date(); return ecrire(d.getFullYear(), d.getMonth() + 1); }
+  let m = s.match(/^(\d{1,2})\/(\d{4})$/);
+  if (m) return m[1] >= 1 && m[1] <= 12 ? ecrire(m[2], +m[1]) : null;
+  m = s.match(/^(mi[ -])?([a-z]+) (\d{4})$/);
+  const i = m ? MOIS.indexOf(m[2]) : -1;
+  return i < 0 ? null : ecrire(m[3], i + 1, m[1]);
+}
+
+// Position d'une date en années décimales ("2026-02" → 2026,083) ; finIncluse : fin du mois ou du jour
+function enAnnees(date, finIncluse = false) {
+  const [a, m, j] = date.split("-").map(Number);
+  const jours = new Date(a, m, 0).getDate();
+  const dansMois = j ? (finIncluse ? j : j - 1) / jours : (finIncluse ? 1 : 0);
+  return a + (m - 1 + dansMois) / 12;
+}
+
+// « sept. 2025 – févr. 2027 », ou un seul mois si le début et la fin tombent le même mois
+function datesTexte(it) {
+  const mois = d => {
+    const [a, m] = d.split("-").map(Number);
+    return new Date(a, m - 1, 1).toLocaleDateString(langue(), { month: "short", year: "numeric" });
+  };
+  const d = mois(it.debut), f = mois(it.fin);
+  return d === f ? d : `${d} – ${f}`;
+}
+
 /* ---------- Icônes ---------- */
 
 // mail, linkedin, github : dessinés à la main (sources/icones-contact.svg)
 const ICONES = {
+  lune: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.8 14.6A8.3 8.3 0 0 1 9.3 4.1a8.3 8.3 0 1 0 10.5 10.5z"/></svg>',
+  drapeauFr: '<svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1f3f94" d="M0 0h10v20H0z"/><path fill="#d8283a" d="M20 0h10v20H20z"/></svg>',
+  drapeauEn: '<svg viewBox="0 0 30 20"><path fill="#1f3f94" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#d8283a" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#d8283a" stroke-width="4" d="M15 0v20M0 10h30"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   manette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 4.6 6.9l-.6 1.4a2.6 2.6 0 0 1-4.3.7L15 15H9l-1.7 2a2.6 2.6 0 0 1-4.3-.7l-.6-1.4A5 5 0 0 1 7 8z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17.5" cy="13" r=".6" fill="currentColor"/></svg>',
   mail: '<svg viewBox="0 0 14.89 14.89"><path fill="currentColor" d="M8.53 1.33C8.43 1.36 8.17 1.38 7.95 1.39C7.74 1.4 7.43 1.42 7.28 1.44C7.12 1.45 6.9 1.48 6.77 1.49C6.65 1.5 6.26 1.56 5.9 1.62C4.65 1.84 4.25 1.9 3.93 1.91C3.75 1.91 3.54 1.94 3.45 1.97C3.37 2.01 3.2 2.02 3.08 2C2.64 1.92 1.86 2.16 2.08 2.3C2.14 2.34 2.14 2.36 2.09 2.39C2.06 2.41 1.96 2.34 1.86 2.24L1.7 2.06V2.27C1.7 2.49 1.56 2.62 1.47 2.48C1.44 2.43 1.37 2.42 1.25 2.45C1.09 2.48 1.07 2.5 1.09 2.66C1.11 2.88 1.28 2.94 1.35 2.76C1.39 2.64 1.39 2.64 1.49 2.75C1.61 2.88 1.57 2.98 1.39 2.98C1.32 2.98 1.23 3.02 1.19 3.06C1.15 3.11 1.09 3.15 1.06 3.15C0.94 3.15 0.7 3.62 0.5 4.22C0.33 4.72 0.3 4.88 0.32 5.2C0.33 5.41 0.35 5.97 0.38 6.43C0.4 6.92 0.45 7.38 0.5 7.52C0.55 7.66 0.59 8.01 0.6 8.31C0.61 8.6 0.64 8.9 0.67 8.96C0.71 9.02 0.76 9.28 0.79 9.52C0.9 10.31 1.05 10.92 1.18 11.09C1.95 12.09 2.36 12.52 2.56 12.52C2.61 12.52 2.66 12.54 2.67 12.57C2.69 12.6 2.81 12.64 2.94 12.66C3.06 12.68 3.33 12.79 3.54 12.91C3.82 13.07 4 13.14 4.28 13.17C4.48 13.19 4.74 13.24 4.87 13.29C5.23 13.42 5.64 13.48 6.75 13.55V13.55C7.79 13.63 8.83 13.62 10.11 13.53C10.8 13.49 11.97 13.34 12.13 13.27C12.18 13.25 12.34 13.22 12.5 13.19C12.65 13.16 12.98 13.09 13.23 13.02C13.47 12.96 13.76 12.88 13.87 12.86C14.15 12.78 14.33 12.62 14.47 12.34C14.58 12.12 14.59 11.98 14.59 11.44C14.59 9.83 14.54 8.72 14.46 8.51C14.42 8.38 14.33 7.94 14.27 7.52C14.2 7.11 14.11 6.58 14.06 6.35C14.02 6.11 13.94 5.67 13.89 5.36C13.84 5.06 13.75 4.69 13.68 4.55C13.61 4.41 13.53 4.18 13.51 4.03C13.33 2.82 12.64 1.72 11.97 1.6C11.86 1.58 11.7 1.53 11.62 1.49C11.45 1.4 8.8 1.27 8.53 1.33L8.53 1.33ZM9.49 2.47C10.12 2.47 10.75 2.5 10.93 2.55C11.17 2.61 11.21 2.64 11.22 2.79C11.23 2.92 11.2 2.97 11.08 3.04C10.98 3.1 10.85 3.26 10.76 3.44C10.68 3.62 10.5 3.84 10.33 3.98C10.17 4.12 9.96 4.37 9.85 4.53C9.75 4.7 9.6 4.87 9.52 4.92C9.45 4.97 9.37 5.06 9.35 5.13C9.28 5.34 9.1 5.56 8.98 5.56C8.91 5.56 8.85 5.62 8.81 5.73C8.78 5.82 8.74 5.9 8.71 5.9C8.62 5.9 8.4 6.14 8.34 6.29C8.31 6.38 8.1 6.66 7.87 6.9C7.5 7.31 7.43 7.36 7.25 7.35C6.94 7.35 6.48 7.2 6.22 7.03C6.09 6.94 5.8 6.77 5.58 6.65C4.94 6.32 4.02 5.34 3.69 4.65C3.58 4.42 3.5 4.32 3.38 4.28C3.2 4.22 3.15 4.1 3.3 4.1C3.34 4.1 3.38 4.08 3.38 4.04C3.38 4.01 3.34 3.97 3.3 3.95C3.25 3.94 3.21 3.85 3.21 3.77C3.21 3.57 3.06 3.37 2.91 3.37C2.74 3.37 2.51 3.23 2.59 3.18C2.62 3.16 2.91 3.14 3.23 3.15C3.54 3.15 3.88 3.15 3.97 3.13C4.42 3.06 4.65 3.02 4.7 2.98C4.73 2.96 4.91 2.92 5.09 2.9C5.28 2.88 5.63 2.84 5.88 2.81C6.12 2.78 6.45 2.74 6.6 2.73C6.75 2.71 6.96 2.68 7.07 2.64C7.19 2.61 7.42 2.59 7.59 2.59C7.76 2.59 7.98 2.56 8.09 2.53C8.24 2.48 8.86 2.46 9.49 2.47L9.49 2.47ZM12.09 3.72C12.14 3.71 12.19 3.77 12.2 3.89C12.22 3.99 12.28 4.24 12.33 4.44C12.38 4.64 12.44 4.93 12.47 5.08C12.49 5.24 12.55 5.48 12.6 5.62C12.76 6.11 12.82 6.47 12.89 7.45C12.93 8 12.99 8.54 13.02 8.65C13.18 9.18 13.25 9.73 13.24 10.22C13.24 10.51 13.26 10.95 13.28 11.19L13.33 11.63L13.12 11.84C12.91 12.05 12.89 12.06 12.42 12.1C12.15 12.12 11.74 12.17 11.5 12.22C11.26 12.26 11.04 12.28 11.02 12.27C10.99 12.25 10.83 12.28 10.67 12.33C10.51 12.38 10.04 12.43 9.64 12.46C9.24 12.48 8.85 12.53 8.79 12.56C8.73 12.59 8.5 12.65 8.28 12.68L8.28 12.68C7.76 12.76 7.61 12.75 6.89 12.55C6.73 12.51 6.44 12.47 6.24 12.47C6.04 12.46 5.75 12.42 5.6 12.38C4.92 12.19 4.68 12.13 4.32 12.06C4.05 12.01 3.94 11.97 3.92 11.9C3.91 11.84 3.8 11.77 3.65 11.73C3.24 11.62 3.07 11.53 2.92 11.34C2.85 11.24 2.64 11 2.47 10.8C2.24 10.55 2.14 10.4 2.14 10.29C2.15 10.12 1.86 8.24 1.82 8.2C1.74 8.1 1.53 8.68 1.53 9.01C1.53 9.19 1.45 9.19 1.37 9.02C1.32 8.91 1.33 8.84 1.42 8.66C1.48 8.53 1.54 8.35 1.56 8.25C1.57 8.15 1.61 8.02 1.66 7.95C1.74 7.82 1.71 7.37 1.59 6.92C1.55 6.78 1.53 6.64 1.54 6.61C1.56 6.57 1.55 6.18 1.52 5.74C1.49 5.28 1.49 4.9 1.51 4.87C1.54 4.83 1.6 4.7 1.64 4.56C1.71 4.33 1.88 4.23 1.86 4.42C1.84 4.61 1.87 4.65 2.09 4.75C2.22 4.81 2.36 4.92 2.4 5.01C2.45 5.1 2.5 5.17 2.53 5.17H2.53C2.56 5.17 2.69 5.32 2.82 5.5C2.95 5.69 3.08 5.84 3.1 5.84H3.1H3.1H3.1C3.13 5.85 3.23 5.98 3.33 6.14C3.56 6.51 3.9 6.86 4.22 7.08C4.36 7.17 4.61 7.36 4.77 7.5C4.94 7.64 5.15 7.77 5.24 7.79C5.34 7.81 5.4 7.85 5.4 7.91C5.4 8 5.52 8.07 6.2 8.4C6.49 8.54 6.55 8.55 7.01 8.52C7.32 8.5 7.67 8.43 7.95 8.33C8.42 8.17 8.64 8 9 7.48C9.09 7.35 9.2 7.24 9.25 7.24C9.29 7.24 9.33 7.2 9.33 7.15C9.33 6.98 9.63 6.59 10.31 5.89C10.67 5.51 11.01 5.12 11.06 5.01C11.12 4.89 11.23 4.73 11.31 4.65C11.39 4.56 11.5 4.42 11.54 4.33C11.59 4.24 11.68 4.13 11.74 4.1C11.8 4.07 11.89 3.97 11.94 3.88C11.99 3.77 12.04 3.72 12.09 3.72L12.09 3.72Z"/></svg>',
@@ -169,18 +252,19 @@ function construireEntete({ accueil }) {
   entete.className = "entete" + (accueil ? "" : " toujours-compact");
   entete.innerHTML = `
     <div class="entete-barre">
-      <button class="btn-icone btn-menu" aria-expanded="false" aria-controls="menu-pages" data-i18n-aria="aria.menu">${ICONES.menu}</button>
+      <button class="btn-icone btn-menu" aria-expanded="false" aria-controls="menu-pages" data-i18n-aria="aria.menu">${accueil ? '<span class="fleur" aria-hidden="true"></span>' : ICONES.menu}</button>
       ${accueil ? `<button class="btn-icone btn-jeu" aria-pressed="false" data-i18n-aria="aria.jeu">${ICONES.manette}</button>` : ""}
-      <button class="btn-langue" data-i18n-aria="aria.langue"><span data-l="fr">FR</span> / <span data-l="en">EN</span></button>
+      <button class="btn-icone btn-nuit" aria-pressed="false" data-i18n-aria="aria.nuit">${ICONES.lune}</button>
+      <button class="btn-langue" data-i18n-aria="aria.langue"><span data-l="fr">${ICONES.drapeauFr}</span><span data-l="en">${ICONES.drapeauEn}</span></button>
     </div>
     <ul class="menu" id="menu-pages" hidden>
-      ${PAGES.map(p => `<li><a href="${p.fichier}" data-page-nom="${p.id}"></a></li>`).join("")}
+      ${PAGES.map(p => `<li><a href="${RACINE}${p.dossier}" data-page-nom="${p.id}"></a></li>`).join("")}
     </ul>
     <div class="entete-nom">
       <ul class="contacts">
         ${liens.map(([nom, url]) => `<li><a href="${url}" ${nom === "mail" ? "" : 'target="_blank" rel="noopener"'} data-i18n-aria="aria.${nom}">${ICONES[nom]}</a></li>`).join("")}
       </ul>
-      <h1><a href="index.html" data-i18n-aria="aria.accueil"><span>Candy</span><span>Mollier</span></a></h1>
+      <h1><a href="${RACINE}" data-i18n-aria="aria.accueil"><span>Candy</span><span>Mollier</span></a></h1>
     </div>`;
   document.body.prepend(entete);
 
@@ -188,11 +272,28 @@ function construireEntete({ accueil }) {
   decalage.className = "decalage-entete";
   entete.after(decalage);
 
-  // Rétrécissement au défilement
+  // Accueil : le nom rétrécit et change de couleur au fil du défilement,
+  // et finit de se ranger juste avant que le tapis n'atteigne le bandeau
   if (accueil) {
-    const maj = () => entete.classList.toggle("compact", window.scrollY > 60);
+    const COURSE = .9;   // distance à défiler, en hauteurs d'écran (plus grand = plus lent)
+    const sansMouvement = matchMedia("(prefers-reduced-motion: reduce)");
+    const maj = () => {
+      let p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * COURSE)));
+      if (sansMouvement.matches) p = p < .25 ? 0 : 1;
+      entete.style.setProperty("--p", p.toFixed(4));
+      entete.classList.toggle("sans-contacts", p >= .25);
+      entete.classList.toggle("compact", p === 1);
+    };
+    const mesurer = () => {
+      const prenom = entete.querySelector("h1 span");
+      const taille = parseFloat(getComputedStyle(prenom).fontSize);
+      entete.style.setProperty("--prenom", (prenom.getBoundingClientRect().width / taille).toFixed(4) + "em");
+    };
     window.addEventListener("scroll", maj, { passive: true });
+    window.addEventListener("resize", maj);
     maj();
+    mesurer();
+    document.fonts.ready.then(mesurer);
   }
 
   // Menu déroulant
@@ -208,9 +309,19 @@ function construireEntete({ accueil }) {
   });
   document.addEventListener("click", e => { if (!menu.contains(e.target)) fermerMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { fermerMenu(); btnMenu.focus(); } });
-  window.addEventListener("scroll", () => { if (accueil && window.scrollY <= 60) fermerMenu(); }, { passive: true });
+  window.addEventListener("scroll", () => { if (accueil && !entete.classList.contains("compact")) fermerMenu(); }, { passive: true });
 
   entete.querySelector(".btn-langue").addEventListener("click", basculerLangue);
+
+  // Mode nuit : l'attribut data-nuit sur <html> change les couleurs (voir charte.css)
+  const btnNuit = entete.querySelector(".btn-nuit"), html = document.documentElement;
+  const majNuit = () => btnNuit.setAttribute("aria-pressed", String("nuit" in html.dataset));
+  btnNuit.addEventListener("click", () => {
+    const active = html.toggleAttribute("data-nuit");
+    localStorage.setItem("nuit", active ? "1" : "0");
+    majNuit();
+  });
+  majNuit();
 }
 
 /* ---------- Pied de page & mentions légales ---------- */
