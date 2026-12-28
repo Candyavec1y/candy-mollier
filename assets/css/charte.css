@@ -56,18 +56,16 @@
 
   /* ---------- 3. Couleurs du site et du texte ---------- */
 
-  --petrole: #625e5e;       /* traits, bordures, icônes */
-  --titres: #a21339;        /* titres : rouge lie de vin */
+  --titres: #760726;        /* titres : rouge lie de vin */
   --blanc-chaud: #fffbf4;   /* fond de l'accueil */
   --papier: #fffdf8;        /* fond des cartes et des boutons */
-  --encre: #241f2d;         /* texte courant */
-  --encre-douce: #312a3c;   /* textes secondaires, étiquettes */
-  --bleu-encre: #241f2d;    /* accent */
-  --tapis: #2b5c4a;         /* tapis de découpe de l'accueil */
+  --encre: #3c364d;         /* titres en MonAlphabet qui ne sont pas en --titres */
+  --encre-douce: #4e4c53;   /* textes en JetBrains Mono, traits, bordures, icônes */
+  --tapis: #222f2a;         /* tapis de découpe de l'accueil */
   --tapis-lignes: #a9c4b8;
-  --creme: #fffbf4;         /* étiquettes du tapis, fond des logos la nuit */
+  --creme: #fffbf4;         /* fond des logos la nuit */
   --bandeau-fond: var(--blanc-chaud);  /* bandeau : même fond clair que l'accueil */
-  --bandeau-texte: var(--petrole);
+  --bandeau-texte: var(--encre-douce);
 
 
   /* ---------- 4. Frise : catégories ---------- */
@@ -106,7 +104,6 @@
 
 :root[data-nuit] {
   color-scheme: dark;
-  --petrole: #c3d5e3;
   --titres: #ec8fa3;
   --blanc-chaud: #11151d;
   --papier: #1a202b;

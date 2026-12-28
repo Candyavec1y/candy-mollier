@@ -41,7 +41,7 @@ function initFrise(racine, parcours) {
       const rang = i % 2 ? Math.ceil(n / 2) + (i >> 1) : i >> 1;
       const v = n > 1 ? rang / (n - 1) * 2 - 1 : 0;   // de -1 (clair) à 1 (foncé)
       it.teinte = v < 0 ? `color-mix(in srgb, var(--c), var(--papier) ${Math.round(-v * 60)}%)`
-                        : `color-mix(in srgb, var(--c), var(--petrole) ${Math.round(v * 16)}%)`;
+                        : `color-mix(in srgb, var(--c), var(--encre-douce) ${Math.round(v * 16)}%)`;
     });
   });
   let pxAn = PX_AN_MIN;

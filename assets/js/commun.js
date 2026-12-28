@@ -56,7 +56,7 @@ const TEXTES = {
     "mentions.hebergement.t": "Hébergement",
     "mentions.hebergement": "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
     "mentions.propriete.t": "Propriété intellectuelle",
-    "mentions.propriete": "Les dessins, textes, photographies et la police manuscrite de ce site sont la propriété de Candy Mollier. Toute reproduction sans autorisation est interdite.",
+    "mentions.propriete": "Sauf mention contraire, les dessins, textes, photographies et la police manuscrite de ce site sont la propriété de Candy Mollier. Les logos, marques, images et contenus appartenant à des tiers (associations, clients, écoles, festival, banques d'images) restent la propriété de leurs titulaires respectifs. Toute reproduction sans autorisation est interdite.",
     "mentions.donnees.t": "Données personnelles",
     "mentions.donnees": "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Seuls votre choix de langue, le mode nuit et votre record au jeu sont enregistrés dans votre navigateur. L'hébergeur peut conserver des données techniques de connexion (adresse IP) pour la sécurité du service.",
     "fermer": "Fermer",
@@ -102,7 +102,7 @@ const TEXTES = {
     "mentions.hebergement.t": "Hosting",
     "mentions.hebergement": "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
     "mentions.propriete.t": "Intellectual property",
-    "mentions.propriete": "The drawings, texts, photographs and handwritten typeface on this website belong to Candy Mollier. Any reproduction without permission is prohibited.",
+    "mentions.propriete": "Unless otherwise stated, the drawings, texts, photographs and handwritten typeface on this website belong to Candy Mollier. Logos, trademarks, images and content belonging to third parties (societies, clients, schools, festival, image libraries) remain the property of their respective owners. Any reproduction without permission is prohibited.",
     "mentions.donnees.t": "Personal data",
     "mentions.donnees": "This website sets no cookies and uses no analytics. Only your language choice, night mode setting and game high score are stored in your browser. The host may keep technical connection data (IP address) for security purposes.",
     "fermer": "Close",
@@ -297,7 +297,6 @@ function construireEntete({ accueil }) {
   });
   document.addEventListener("click", e => { if (!menu.contains(e.target)) fermerMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { fermerMenu(); btnMenu.focus(); } });
-  window.addEventListener("scroll", () => { if (accueil && !entete.classList.contains("compact")) fermerMenu(); }, { passive: true });
 
   entete.querySelector(".btn-langue").addEventListener("click", basculerLangue);
 

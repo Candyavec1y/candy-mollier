@@ -23,7 +23,9 @@ function initJeu() {
 
   const canvas = panneau.querySelector("canvas");
   const ctx = canvas.getContext("2d");
-  const ENCRE = "#0e4a56", ROUGE = "#d62828", PAPIER = "#fffdf8";
+  const ROUGE = "#d62828";
+  const styles = getComputedStyle(document.documentElement);
+  const couleur = nom => styles.getPropertyValue(nom).trim();   // couleurs de charte.css, jour et nuit
 
   // Étoile dessinée (même dessin que les liens), colorée en rouge
   const etoile = new Image();
@@ -102,13 +104,14 @@ function initJeu() {
   }
 
   function dessiner() {
-    ctx.fillStyle = PAPIER; ctx.fillRect(0, 0, W, H);
+    const papier = couleur("--papier"), encre = couleur("--encre");
+    ctx.fillStyle = papier; ctx.fillRect(0, 0, W, H);
     // lignes de carnet
     ctx.strokeStyle = "rgba(37,125,224,.12)"; ctx.lineWidth = 1;
     const dec = ((-camera) % 22 + 22) % 22;
     for (let y = dec; y < H; y += 22) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    ctx.strokeStyle = ENCRE; ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = couleur("--encre-douce"); ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
     plateformes.forEach(p => {
       const pts = trait(p.x, p.y - camera, p.w, p.seed);
       ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
@@ -121,7 +124,7 @@ function initJeu() {
     if (etoile.complete && etoile.naturalWidth) ctx.drawImage(etoile, -TAILLE / 2, -TAILLE / 2, TAILLE, TAILLE * 0.9);
     ctx.restore();
 
-    ctx.fillStyle = ENCRE;
+    ctx.fillStyle = encre;
     ctx.font = '22px "MonAlphabet", cursive';
     ctx.textAlign = "left";
     ctx.fillText(`${t("jeu.score")} ${score}`, 10, 26);
@@ -130,9 +133,10 @@ function initJeu() {
     ctx.fillText(`${t("jeu.record")} ${record}`, W - 10, 24);
 
     if (etat !== "jeu") {
-      ctx.fillStyle = "rgba(255,253,248,.85)"; ctx.fillRect(0, H / 2 - 60, W, 120);
-      ctx.fillStyle = ENCRE; ctx.textAlign = "center";
+      ctx.globalAlpha = .85; ctx.fillStyle = papier; ctx.fillRect(0, H / 2 - 60, W, 120); ctx.globalAlpha = 1;
+      ctx.fillStyle = encre; ctx.textAlign = "center";
       if (etat === "perdu") { ctx.font = '38px "MonAlphabet", cursive'; ctx.fillText(t("jeu.perdu"), W / 2, H / 2 - 8); }
+      ctx.fillStyle = couleur("--encre-douce");
       ctx.font = '13px "JetBrains Mono", monospace';
       ctx.fillText(t("jeu.debut"), W / 2, H / 2 + 28);
     }
