@@ -1,0 +1,20 @@
+# FICHE PROJET : LOGO DE MAC
+# Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
+
+Nom : Logo de MAC
+Image : sticker.webp
+Début :
+Fin :
+Contexte : Maquillage à Centrale (MAC), association de maquillage de Centrale Lille
+Mon rôle : Dessin du logo
+Technologies :
+Texte : Logo dessiné pour Maquillage à Centrale, l'association que j'ai cofondée et que je préside.
+Lien du code :
+Lien du site :
+Captures :
+
+# Version anglaise
+Nom anglais : MAC logo
+Contexte anglais : Maquillage à Centrale (MAC), the Centrale Lille make-up society
+Mon rôle anglais : Drew the logo
+Texte anglais : Logo drawn for Maquillage à Centrale, the make-up society I co-founded and chair.

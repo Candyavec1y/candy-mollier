@@ -69,6 +69,12 @@ async function initPageProjet() {
       ${listeInfos ? `<dl>${listeInfos}</dl>` : ""}
       ${liens ? `<p class="projet-liens">${liens}</p>` : ""}`;
     main.querySelector(".projet-captures").innerHTML = captures(fiche["captures"], c("nom"));
+    // Une image très allongée prend toute la largeur
+    main.querySelectorAll(".projet-captures img").forEach(img => {
+      const verifier = () => img.parentElement.classList.toggle("allongee", img.naturalWidth > img.naturalHeight * 2);
+      img.addEventListener("load", verifier);
+      if (img.complete) verifier();
+    });
   }
   document.addEventListener("langchange", afficher);
   afficher();

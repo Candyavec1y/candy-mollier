@@ -14,7 +14,6 @@ sites-et-logiciels/            index.html + un dossier par projet
 papiers/                       index.html + un dossier par projet
 meca/                          index.html + un dossier par projet
 arts/                          index.html + un dossier par projet
-  carnet-a-dessin/             index.html, fiche, pages/ (images du site) et originaux/ (photos d'origine)
 assets/                        styles, scripts, polices et images communes
 sources/                       dessins et police d'origine (SVG, TTF)
 ```
@@ -32,11 +31,11 @@ sources/                       dessins et police d'origine (SVG, TTF)
 - `assets/css/charte.css` : **la charte graphique** (polices, tailles, couleurs)
 - `assets/css/style.css` : la mise en page
 - `assets/js/commun.js` : textes FR/EN, contacts, liste des pages, bandeau, pied de page, lecture des fichiers `.txt`
-- `assets/js/frise.js`, `projets.js`, `carnet.js`, `jeu.js`, `accueil.js` : frise, fiches de projet, carnet à dessin, jeu, liens de l'accueil
+- `assets/js/frise.js`, `projets.js`, `jeu.js`, `accueil.js` : frise, fiches de projet, jeu, liens de l'accueil
 
 ## Avant de publier une modification du CSS ou du JavaScript
 
-Augmenter le numéro `?v=24` dans tous les `index.html` (et dans `charte.css` pour la police) : sinon les navigateurs des visiteurs peuvent garder d'anciens fichiers en cache et mélanger les versions.
+Augmenter le numéro `?v=27` dans tous les `index.html` (et dans `charte.css` pour la police) : sinon les navigateurs des visiteurs peuvent garder d'anciens fichiers en cache et mélanger les versions.
 
 ## Tester en local
 

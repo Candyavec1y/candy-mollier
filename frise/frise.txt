@@ -199,6 +199,7 @@ Texte anglais : Identifies medicines from a photo and checks them against the pr
 
 Nom : présidente MAC
 Rubrique : Associatif
+Projet : arts/logo-mac
 Début : septembre 2025
 Fin : février 2027
 Place : par-dessus

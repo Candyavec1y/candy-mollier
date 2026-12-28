@@ -65,8 +65,7 @@
   --bleu-encre: #241f2d;    /* accent */
   --tapis: #2b5c4a;         /* tapis de découpe de l'accueil */
   --tapis-lignes: #a9c4b8;
-  --creme: #fffbf4;         /* texte clair sur la couverture du carnet */
-  --blanc: #ffffff;         /* texte autour du carnet ouvert */
+  --creme: #fffbf4;         /* étiquettes du tapis, fond des logos la nuit */
   --bandeau-fond: var(--blanc-chaud);  /* bandeau : même fond clair que l'accueil */
   --bandeau-texte: var(--petrole);
 
