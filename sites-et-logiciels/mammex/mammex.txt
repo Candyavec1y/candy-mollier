@@ -2,7 +2,7 @@
 # Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
 
 Nom : Mammex
-Image : sticker.svg
+Image : sticker.webp
 Début : octobre 2026
 Fin : octobre 2026
 Contexte :
@@ -11,7 +11,7 @@ Technologies :
 Texte : Prototype de système expert d'aide au diagnostic du cancer du sein.
 Lien du code :
 Lien du site :
-Captures :
+Captures : accueil.webp, capture.png
 
 # Version anglaise
 Nom anglais : Mammex

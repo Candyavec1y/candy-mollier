@@ -53,14 +53,20 @@ async function initPageProjet() {
   function afficher() {
     const c = cle => champ(fiche, cle, langue());
     const infos = [["contexte", "projet.contexte"], ["mon rôle", "projet.role"], ["technologies", "projet.technologies"]]
-      .filter(([cle]) => c(cle)).map(([cle, titre]) => `<div><dt>${t(titre)}</dt><dd>${echapper(c(cle))}</dd></div>`).join("");
+      .filter(([cle]) => c(cle)).map(([cle, titre]) => [titre, echapper(c(cle))]);
+    // Client : son logo s'il y en a un, sinon son nom
+    const client = fiche["logo du client"]
+      ? `<img class="projet-logo" src="${encodeURIComponent(fiche["logo du client"])}" alt="${echapper(c("client"))}">` : echapper(c("client"));
+    if (client) infos.unshift(["projet.client", client]);
+    const listeInfos = infos.map(([titre, valeur]) => `<div><dt>${t(titre)}</dt><dd>${valeur}</dd></div>`).join("");
     const liens = lien(fiche["lien du site"], "projet.site") + lien(fiche["lien du code"], "projet.code");
     document.title = `${c("nom")} — Candy Mollier`;
     main.querySelector(".projet-retour").textContent = `← ${page[langue()]}`;
     main.querySelector(".projet-corps").innerHTML = `<h2>${echapper(c("nom"))}</h2>
       ${datesProjet(fiche)}
+      ${fiche["logo"] ? `<p><img class="projet-logo" src="${encodeURIComponent(fiche["logo"])}" alt="Logo ${echapper(c("nom"))}"></p>` : ""}
       ${c("texte").split(/\n\s*\n/).filter(Boolean).map(p => `<p>${echapper(p)}</p>`).join("")}
-      ${infos ? `<dl>${infos}</dl>` : ""}
+      ${listeInfos ? `<dl>${listeInfos}</dl>` : ""}
       ${liens ? `<p class="projet-liens">${liens}</p>` : ""}`;
     main.querySelector(".projet-captures").innerHTML = captures(fiche["captures"], c("nom"));
   }

@@ -1,0 +1,20 @@
+# FICHE PROJET : LE SOUPER
+# Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
+
+Nom : Le Souper
+Image : sticker.webp
+Début :
+Fin :
+Contexte : Nikon Film Festival
+Mon rôle : Interprétation du personnage d'Andrea
+Technologies :
+Texte : Court métrage réalisé par Cilien Cabart et produit par le CLAP, l'association de cinéma de Centrale Lille.
+Lien du code :
+Lien du site :
+Captures : image.webp, generique.webp
+
+# Version anglaise
+Nom anglais : Le Souper
+Contexte anglais : Nikon Film Festival
+Mon rôle anglais : Played the part of Andrea
+Texte anglais : Short film directed by Cilien Cabart and produced by CLAP, the Centrale Lille film society.

@@ -2,7 +2,8 @@
 # Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
 
 Nom : Or'Chestre
-Image : sticker.svg
+Image : sticker.webp
+Logo : logo.webp
 Début : septembre 2026
 Fin : octobre 2026
 Contexte :

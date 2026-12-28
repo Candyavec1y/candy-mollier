@@ -1,0 +1,20 @@
+# FICHE PROJET : IDENTITÉ GRAPHIQUE DE CLIC
+# Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
+
+Nom : Identité graphique de CLIC
+Image : sticker.webp
+Début :
+Fin :
+Contexte : Mandat de responsable communication de Centrale Lille Inclusion (CLIC)
+Mon rôle : Design de l'identité graphique
+Technologies :
+Texte : Nouvelle identité graphique de l'association Centrale Lille Inclusion : un nouveau logo et une nouvelle mascotte, Arlote l'axolotl.
+Lien du code :
+Lien du site :
+Captures : affiche.webp
+
+# Version anglaise
+Nom anglais : CLIC visual identity
+Contexte anglais : Term as Communications Officer of Centrale Lille Inclusion (CLIC)
+Mon rôle anglais : Designed the visual identity
+Texte anglais : New visual identity for the Centrale Lille Inclusion society: a new logo and a new mascot, Arlote the axolotl.

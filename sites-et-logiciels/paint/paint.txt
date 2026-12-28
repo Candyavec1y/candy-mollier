@@ -4,10 +4,12 @@
 # - Image : le dessin du projet, affiché sur sa page et dans la liste.
 # - Captures : mets les images dans ce dossier, puis écris leurs noms ici, séparés par des virgules,
 #   avec une légende entre parenthèses si tu veux : accueil.png (La fenêtre principale), outils.png
+# - Logo : ligne facultative, le logo du projet, affiché sous les dates.
+# - Client / Logo du client : lignes facultatives ; le logo (image de ce dossier) remplace le nom à l'écran.
 # - Les lignes qui commencent par # sont ignorées.
 
 Nom : Paint
-Image : sticker.svg
+Image : sticker.webp
 Début : mars 2026
 Fin : mars 2026
 Contexte :
@@ -16,7 +18,7 @@ Technologies : Java
 Texte : Logiciel de dessin : programmation orientée objet (Java) et interface graphique.
 Lien du code :
 Lien du site :
-Captures :
+Captures : capture.png
 
 # Version anglaise
 Nom anglais : Paint

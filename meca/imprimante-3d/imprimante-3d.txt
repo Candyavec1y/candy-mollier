@@ -11,7 +11,7 @@ Technologies :
 Texte : Construction d'une imprimante 3D de type Delta.
 Lien du code :
 Lien du site :
-Captures :
+Captures : imprimante.webp, chariot.webp
 
 # Version anglaise
 Nom anglais : Delta 3D printer

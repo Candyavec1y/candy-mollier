@@ -212,6 +212,7 @@ Texte anglais : Co-founded and chairs the make-up society.
 
 Nom : com' CLIC
 Rubrique : Associatif
+Projet : arts/identite-clic
 Début : février 2026
 Fin : février 2027
 Place : par-dessus

@@ -18,61 +18,52 @@ Haut : 34
 Largeur : 18.5
 Rotation : -8
 
-Nom : Carnet à dessin
-Nom anglais : Sketchbook
-Projet : arts/carnet-a-dessin
-Image : sticker.webp
-Gauche : 87
-Haut : 33
-Largeur : 19
-Rotation : 7
-
 Nom : Jardins de pluie
 Nom anglais : Rain gardens
 Projet : sites-et-logiciels/jardins-de-pluie
-Image : sticker.svg
-Gauche : 32
-Haut : 35
-Largeur : 16.5
+Image : sticker.webp
+Gauche : 34.5
+Haut : 33
+Largeur : 19
 Rotation : 5
 
 Nom : Imprimante 3D Delta
 Nom anglais : Delta 3D printer
 Projet : meca/imprimante-3d
 Image : sticker.webp
-Gauche : 69
-Haut : 40
+Gauche : 80
+Haut : 33
 Largeur : 18.5
 Rotation : -6
 
 Nom : MediScan
 Projet : sites-et-logiciels/mediscan
-Image : sticker.svg
-Gauche : 87
-Haut : 74
-Largeur : 14
-Rotation : 16
+Image : sticker.webp
+Gauche : 82
+Haut : 76
+Largeur : 20
+Rotation : 4
 
 Nom : Paint
 Projet : sites-et-logiciels/paint
-Image : sticker.svg
-Gauche : 50.5
-Haut : 27
-Largeur : 20
-Rotation : 8
+Image : sticker.webp
+Gauche : 56
+Haut : 32
+Largeur : 17
+Rotation : 4
 
 Nom : Mammex
 Projet : sites-et-logiciels/mammex
-Image : sticker.svg
-Gauche : 20
-Haut : 73
+Image : sticker.webp
+Gauche : 19
+Haut : 75
 Largeur : 14.5
-Rotation : -10
+Rotation : 8
 
 Nom : Or'Chestre
 Projet : sites-et-logiciels/orchestre
-Image : sticker.svg
-Gauche : 47
-Haut : 75
-Largeur : 31
-Rotation : -5
+Image : sticker.webp
+Gauche : 49
+Haut : 77
+Largeur : 36
+Rotation : -3

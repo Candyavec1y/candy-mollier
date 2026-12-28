@@ -2,16 +2,18 @@
 # Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
 
 Nom : Jardins de pluie de la MEL
-Image : sticker.svg
+Image : sticker.webp
 Début : septembre 2025
 Fin : février 2027
+Client : Entrelianes
+Logo du client : logo-entrelianes.webp
 Contexte :
 Mon rôle :
 Technologies :
 Texte : Site web communautaire pour faire connaître les jardins de pluie et mobiliser les habitants autour d'un enjeu environnemental local.
 Lien du code :
 Lien du site :
-Captures :
+Captures : capture.webp
 
 # Version anglaise
 Nom anglais : Rain gardens, Lille Metropolitan Area

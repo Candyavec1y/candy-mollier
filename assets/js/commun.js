@@ -42,6 +42,7 @@ const TEXTES = {
     "cat.projets": "Projets",
     "cat.associatif": "Associatif",
     "frise.projet": "Voir le projet →",
+    "projet.client": "Client",
     "projet.contexte": "Contexte",
     "projet.role": "Mon rôle",
     "projet.technologies": "Technologies",
@@ -94,6 +95,7 @@ const TEXTES = {
     "cat.projets": "Projects",
     "cat.associatif": "Student societies",
     "frise.projet": "View the project →",
+    "projet.client": "Client",
     "projet.contexte": "Context",
     "projet.role": "My role",
     "projet.technologies": "Technologies",
@@ -165,7 +167,7 @@ async function chargerTexte(chemin) {
   return r.text();
 }
 
-const CHAMPS = ["nom", "rubrique", "début", "fin", "place", "titre", "lieu", "texte", "contexte", "mon rôle", "technologies", "lien du code", "lien du site", "captures", "projet", "image", "gauche", "haut", "largeur", "rotation"];
+const CHAMPS = ["nom", "rubrique", "début", "fin", "place", "titre", "lieu", "texte", "logo", "client", "logo du client", "contexte", "mon rôle", "technologies", "lien du code", "lien du site", "captures", "projet", "image", "gauche", "haut", "largeur", "rotation"];
 
 // « Clé : valeur », une fiche par « Nom ». Une valeur peut continuer sur les lignes suivantes ; # = commentaire.
 function lireFiches(texte) {

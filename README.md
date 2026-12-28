@@ -13,7 +13,7 @@ sites-et-logiciels/            index.html + un dossier par projet
   paint/                       index.html (sa page), paint.txt (son contenu), son dessin et ses captures
 papiers/                       index.html + un dossier par projet
 meca/                          index.html + un dossier par projet
-arts/                          index.html
+arts/                          index.html + un dossier par projet
   carnet-a-dessin/             index.html, fiche, pages/ (images du site) et originaux/ (photos d'origine)
 assets/                        styles, scripts, polices et images communes
 sources/                       dessins et police d'origine (SVG, TTF)
@@ -36,7 +36,7 @@ sources/                       dessins et police d'origine (SVG, TTF)
 
 ## Avant de publier une modification du CSS ou du JavaScript
 
-Augmenter le numéro `?v=20` dans tous les `index.html` (et dans `charte.css` pour la police) : sinon les navigateurs des visiteurs peuvent garder d'anciens fichiers en cache et mélanger les versions.
+Augmenter le numéro `?v=24` dans tous les `index.html` (et dans `charte.css` pour la police) : sinon les navigateurs des visiteurs peuvent garder d'anciens fichiers en cache et mélanger les versions.
 
 ## Tester en local
 

@@ -405,12 +405,14 @@ body.jeu-actif .jeu { transform: none; }
 .projet dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
 .projet dt { font-weight: 700; }
 .projet dd { margin: 0; }
+.projet-logo { display: block; width: 13rem; max-width: 100%; height: auto; }
+:root[data-nuit] .projet-logo { padding: .4rem .7rem; background: var(--creme); border-radius: .5rem; }
 .projet .projet-liens { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .projet-objet { text-align: center; }
 .projet-objet img { display: block; margin: 0 auto; width: 100%; max-height: 26rem; object-fit: contain; transform: rotate(4deg); }
-.projet-captures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.projet-captures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin-top: 3rem; max-width: 60rem; }
 .projet-captures figure { margin: 0; }
-.projet-captures img { display: block; width: 100%; height: auto; border: var(--bordure) solid currentColor; }
+.projet-captures img { display: block; max-width: 100%; max-height: 46rem; width: auto; height: auto; border: var(--bordure) solid currentColor; border-radius: .8rem; }
 .projet-captures figcaption { font-size: .8rem; margin-top: .4rem; }
 @media (max-width: 800px) {
   .projet { grid-template-columns: 1fr; }

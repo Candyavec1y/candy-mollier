@@ -2,7 +2,7 @@
 # Une ligne laissée vide n'est pas affichée. Mode d'emploi complet : sites-et-logiciels/paint/paint.txt
 
 Nom : MediScan
-Image : sticker.svg
+Image : sticker.webp
 Début : décembre 2026
 Fin : décembre 2026
 Contexte : Projet de groupe
